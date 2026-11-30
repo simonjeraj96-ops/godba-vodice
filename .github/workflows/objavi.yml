@@ -1,0 +1,67 @@
+# Ob vsaki spremembi na veji main:
+#   1. zgradi stran,
+#   2. jo objavi na GitHub Pages (testni ogled),
+#   3. jo naloži na Neoserv prek FTP – samo če je nastavljena spremenljivka FTP_MAPA
+#      (Settings → Secrets and variables → Actions). Brez nje se na Neoserv ne naloži nič.
+name: Zgradi in objavi
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: objava
+  cancel-in-progress: true
+
+jobs:
+  zgradi:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: node zgradi.mjs
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  github-pages:
+    needs: zgradi
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.objava.outputs.page_url }}
+    steps:
+      - id: objava
+        uses: actions/deploy-pages@v4
+
+  neoserv:
+    needs: zgradi
+    if: ${{ vars.FTP_MAPA != '' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: node zgradi.mjs
+      - name: Naloži na Neoserv (FTP)
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_STREZNIK }}
+          username: ${{ secrets.FTP_UPORABNIK }}
+          password: ${{ secrets.FTP_GESLO }}
+          protocol: ftps
+          local-dir: ./_site/
+          server-dir: ${{ vars.FTP_MAPA }}

@@ -1,0 +1,33 @@
+{
+  "spletni_naslov": "https://godba-vodice.si",
+  "opis_za_deljenje": "Pihalni orkester iz Vodic. Na koncertnih odrih, v sprevodih in na vaških praznikih igramo od leta 1922.",
+  "uvod": "Pihalni orkester iz Vodic. Na koncertnih odrih, v sprevodih in na vaških praznikih igramo od leta 1922.",
+  "naslovna_slika": "slike/naslovna.jpg",
+  "naslovna_opis": "Godba Vodice na odru med koncertom, pred njo dirigent",
+  "o_nas": "Godba Vodice je ljubiteljski pihalni orkester z več kot stoletno tradicijo. Ustanovil jo je kapelnik Kaiser, po rodu Čeh, leta 2022 pa smo stoletnico praznovali z božično-novoletnim koncertom v Cankarjevem domu.\n\nDanes nas vodi dirigent in kapelnik Igor Dajčman. V godbi igrajo glasbeniki vseh generacij, zato so vaje in nastopi tudi veselo druženje. Nekaj mlajših članov prihaja iz Godbene glasbene šole, ki deluje v okviru društva.\n\nIgramo koračnice, koncertne skladbe, dixieland, priredbe narodno-zabavne glasbe, zimzelene melodije in filmsko glasbo. Zato nas vabijo na krajevne praznike, gasilske prireditve in parade, revije pihalnih orkestrov in osebna praznovanja, doma in čez mejo.",
+  "dejstva": [
+    { "oznaka": "Igramo od", "vrednost": "leta 1922" },
+    { "oznaka": "Dirigent in kapelnik", "vrednost": "Igor Dajčman" },
+    { "oznaka": "Aktivni člani", "vrednost": "38" },
+    { "oznaka": "Zgoščenki", "vrednost": "Vesela družba (1996) in Pod vodiškimi lipami (2016)" },
+    { "oznaka": "Status", "vrednost": "Nevladna organizacija na področju kulture" }
+  ],
+  "nastopi": [
+    { "naziv": "Božično-novoletni koncert", "opis": "vsako leto decembra" },
+    { "naziv": "Praznik češenj", "opis": "Goriška Brda" },
+    { "naziv": "Dnevi narodnih noš", "opis": "Kamnik" },
+    { "naziv": "Pokal Vitranc", "opis": "Kranjska Gora, uradna godba tekmovanja" },
+    { "naziv": "Srečanje pevskih zborov", "opis": "Šentvid pri Stični" },
+    { "naziv": "Revije pihalnih orkestrov", "opis": "skupaj z drugimi godbami" },
+    { "naziv": "Cankarjev dom", "opis": "jubilejni koncert ob stoletnici, 2022" },
+    { "naziv": "Televizija", "opis": "oddaji Na zdravje in Raketa na planetu" },
+    { "naziv": "Gasilske prireditve in parade", "opis": "v Vodicah in okolici" }
+  ],
+  "kontakt_uvod": "Pripravljate krajevni praznik, gasilsko prireditev, poroko ali rojstnodnevno praznovanje? Pišite nam in dogovorili se bomo za nastop.",
+  "naslov": "Kopitarjev trg 1, 1217 Vodice",
+  "telefon": "051 602 239",
+  "eposta": "info@godba-vodice.si",
+  "facebook": "https://www.facebook.com/GodbaVodice/",
+  "instagram": "https://www.instagram.com/godbavodice/",
+  "youtube": ""
+}

@@ -1,0 +1,14 @@
+{
+  "name": "godba-vodice",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "zgradi": "node zgradi.mjs",
+    "predogled": "node zgradi.mjs --streznik"
+  },
+  "dependencies": {
+    "@fontsource/barlow": "^5.1.0",
+    "@fontsource/barlow-condensed": "^5.1.0",
+    "sharp": "^0.33.5"
+  }
+}

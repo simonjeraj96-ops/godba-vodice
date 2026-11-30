@@ -1,0 +1,113 @@
+# Nastavitve za Pages CMS (https://app.pagescms.org) – urejanje strani v brskalniku.
+media:
+  input: slike
+  output: slike
+
+content:
+  - name: aktualno
+    label: Aktualno (koncert)
+    type: file
+    path: vsebina/aktualno.json
+    format: json
+    fields:
+      - { name: prikazi, label: Prikaži razdelek, type: boolean }
+      - { name: naslov, label: Naslov, type: string }
+      - { name: kdaj, label: Kdaj, type: string }
+      - { name: kje, label: Kje, type: string }
+      - { name: vstopnice, label: Vstopnice, type: string }
+      - { name: opis, label: Opis (prazna vrstica = nov odstavek), type: text }
+      - { name: plakat, label: Plakat, type: image }
+      - { name: sedezni_red, label: Sedežni red (slika, neobvezno), type: image }
+      - { name: gumb_besedilo, label: Dodatni gumb – besedilo (neobvezno), type: string }
+      - { name: gumb_povezava, label: Dodatni gumb – povezava, type: string }
+
+  - name: sola
+    label: Godbena glasbena šola
+    type: file
+    path: vsebina/sola.json
+    format: json
+    fields:
+      - { name: prikazi, label: Prikaži razdelek, type: boolean }
+      - { name: naslov, label: Naslov, type: string }
+      - { name: opis, label: Opis (prazna vrstica = nov odstavek), type: text }
+      - { name: slika, label: Letak ali slika, type: image }
+      - { name: gumb_besedilo, label: Gumb – besedilo (neobvezno), type: string }
+      - { name: gumb_povezava, label: Gumb – povezava, type: string }
+
+  - name: galerija
+    label: Galerija
+    type: file
+    path: vsebina/galerija.json
+    format: json
+    fields:
+      - name: slike
+        label: Fotografije (prva je zgoraj levo)
+        type: object
+        list: true
+        fields:
+          - { name: slika, label: Fotografija, type: image }
+          - { name: opis, label: Kratek opis (kaj je na sliki), type: string }
+
+  - name: druzbena
+    label: Pri nas se dogaja (objave)
+    type: file
+    path: vsebina/druzbena.json
+    format: json
+    fields:
+      - name: objave
+        label: Objave s Facebooka/Instagrama (če je prazno, se razdelek ne pokaže)
+        type: object
+        list: true
+        fields:
+          - { name: slika, label: Slika, type: image }
+          - { name: povezava, label: Povezava na objavo, type: string }
+          - { name: opis, label: Kratek opis, type: string }
+
+  - name: sponzorji
+    label: Sponzorji
+    type: file
+    path: vsebina/sponzorji.json
+    format: json
+    fields:
+      - name: sponzorji
+        label: Sponzorji (če je prazno, se razdelek ne pokaže)
+        type: object
+        list: true
+        fields:
+          - { name: ime, label: Ime, type: string }
+          - { name: logo, label: Logotip, type: image }
+          - { name: povezava, label: Spletna stran (neobvezno), type: string }
+
+  - name: stran
+    label: Splošno (uvod, O nas, kontakt)
+    type: file
+    path: vsebina/stran.json
+    format: json
+    fields:
+      - { name: uvod, label: Uvodno besedilo na vrhu, type: text }
+      - { name: naslovna_slika, label: Velika fotografija na vrhu, type: image }
+      - { name: naslovna_opis, label: Opis velike fotografije, type: string }
+      - { name: o_nas, label: O nas (prazna vrstica = nov odstavek), type: text }
+      - name: dejstva
+        label: Ključni podatki (desno od O nas)
+        type: object
+        list: true
+        fields:
+          - { name: oznaka, label: Oznaka, type: string }
+          - { name: vrednost, label: Vrednost, type: string }
+      - name: nastopi
+        label: Kje nas slišite
+        type: object
+        list: true
+        fields:
+          - { name: naziv, label: Prireditev, type: string }
+          - { name: opis, label: Kraj ali opis, type: string }
+      - { name: kontakt_uvod, label: Besedilo pri kontaktu, type: text }
+      - { name: naslov, label: Naslov, type: string }
+      - { name: telefon, label: Telefon, type: string }
+      - { name: eposta, label: E-pošta, type: string }
+      - { name: facebook, label: Facebook (povezava), type: string }
+      - { name: instagram, label: Instagram (povezava), type: string }
+      - { name: youtube, label: YouTube kanal (povezava; prazno = ne pokaži), type: string }
+      - { name: opis_za_deljenje, label: Opis ob deljenju na Facebooku, type: text }
+      - { name: spletni_naslov, label: Spletni naslov strani, type: string }

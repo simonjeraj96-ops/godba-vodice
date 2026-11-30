@@ -1,0 +1,5 @@
+node_modules/
+_site/
+.predpomnilnik/
+.ftp-deploy-sync-state.json
+.claude/
