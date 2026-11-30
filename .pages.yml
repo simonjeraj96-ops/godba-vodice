@@ -84,25 +84,10 @@ content:
     path: vsebina/stran.json
     format: json
     fields:
-      - { name: uvod, label: Uvodno besedilo na vrhu, type: text }
       - { name: naslovna_slika, label: Velika fotografija na vrhu, type: image }
       - { name: naslovna_opis, label: Opis velike fotografije, type: string }
-      - { name: o_nas, label: O nas (prazna vrstica = nov odstavek), type: text }
-      - name: dejstva
-        label: Ključni podatki (desno od O nas)
-        type: object
-        list: true
-        fields:
-          - { name: oznaka, label: Oznaka, type: string }
-          - { name: vrednost, label: Vrednost, type: string }
-      - name: nastopi
-        label: Kje nas slišite
-        type: object
-        list: true
-        fields:
-          - { name: naziv, label: Prireditev, type: string }
-          - { name: opis, label: Kraj ali opis, type: string }
-      - { name: kontakt_uvod, label: Besedilo pri kontaktu, type: text }
+      - { name: o_nas, label: O nas – kratki del (prazna vrstica = nov odstavek), type: text }
+      - { name: o_nas_vec, label: O nas – podaljšek za »Preberi več«, type: text }
       - { name: naslov, label: Naslov, type: string }
       - { name: telefon, label: Telefon, type: string }
       - { name: eposta, label: E-pošta, type: string }

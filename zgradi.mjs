@@ -145,7 +145,7 @@ async function zgradi() {
     const vrstice = [['Kdaj', aktualno.kdaj], ['Kje', aktualno.kje], ['Vstopnice', aktualno.vstopnice]]
       .filter(([, v]) => v).map(([k, v]) => `<div><dt>${k}</dt><dd>${e(v)}</dd></div>`).join('');
     htmlAktualno = `
-<section id="aktualno" class="razdelek">
+<section id="aktualno" class="razdelek %%B%%">
   <div class="vsebnik">
     ${h2('Aktualno')}
     <div class="aktualno">
@@ -173,7 +173,7 @@ async function zgradi() {
       if (s) kos.push(`<a href="${s.velika}" data-povecaj="galerija">${img({ ...s, srcset: '' }, g.opis || 'Godba Vodice', '', ' loading="lazy"')}</a>`);
     }
     htmlGalerija = `
-<section id="galerija" class="razdelek razdelek-siv">
+<section id="galerija" class="razdelek %%B%%">
   <div class="vsebnik">
     ${h2('Galerija')}
     <div class="galerija">${kos.join('')}</div>
@@ -191,7 +191,7 @@ async function zgradi() {
       if (s) kos.push(`<a href="${e(o.povezava || stran.facebook)}" target="_blank" rel="noopener">${img(s, o.opis || 'Objava Godbe Vodice', '', ' loading="lazy"')}</a>`);
     }
     htmlObjave = `
-<section id="druzbena" class="razdelek">
+<section id="druzbena" class="razdelek %%B%%">
   <div class="vsebnik">
     <div class="naslov-vrstica">${h2('Pri nas se dogaja')}<div class="povezave">${omrezja.map(([n, u]) => `<a href="${e(u)}" target="_blank" rel="noopener">${n}</a>`).join('')}</div></div>
     <div class="objave">${kos.join('')}</div>
@@ -204,7 +204,7 @@ async function zgradi() {
   if (pokaziSolo) {
     const s = sola.slika ? await slika(sola.slika, [500, 1000]) : null;
     htmlSola = `
-<section id="sola" class="razdelek ${objave.length ? 'razdelek-siv' : ''}">
+<section id="sola" class="razdelek %%B%%">
   <div class="vsebnik">
     ${h2('Godbena glasbena šola')}
     <div class="aktualno">
@@ -229,7 +229,7 @@ async function zgradi() {
       kos.push(sp.povezava ? `<a href="${e(sp.povezava)}" target="_blank" rel="noopener">${logoHtml}</a>` : `<div>${logoHtml}</div>`);
     }
     htmlSponzorji = `
-<section id="sponzorji" class="razdelek">
+<section id="sponzorji" class="razdelek %%B%%">
   <div class="vsebnik">
     ${h2('Sponzorji in podporniki')}
     <p>Za podporo pri delovanju godbe se iskreno zahvaljujemo:</p>
@@ -241,7 +241,7 @@ async function zgradi() {
   const tel = stran.telefon ? `+386${stran.telefon.replace(/\D/g, '').replace(/^0/, '')}` : '';
   const zemljevid = `https://www.openstreetmap.org/search?query=${encodeURIComponent(stran.naslov)}`;
 
-  const html = `<!doctype html>
+  const hrbet = `<!doctype html>
 <html lang="sl">
 <head>
 <meta charset="utf-8">
@@ -273,9 +273,8 @@ ${ogSlika ? `<meta property="og:image" content="${ogSlika}">\n<meta property="og
   <div class="vsebnik vrh-notranjost">
     <div class="vrh-besedilo">
       <h1>Godba<br>Vodice</h1>
-      <p>${e(stran.uvod)}</p>
       <div class="gumbi">
-        <a class="gumb" href="#kontakt">Povabite nas na prireditev</a>
+        <a class="gumb" href="#kontakt">Kontakt</a>
         ${pokaziAktualno ? '<a class="gumb gumb-svetla-obroba" href="#aktualno">Naslednji koncert</a>' : ''}
       </div>
     </div>
@@ -284,20 +283,13 @@ ${ogSlika ? `<meta property="og:image" content="${ogSlika}">\n<meta property="og
   <div class="crte" aria-hidden="true"></div>
 </section>
 ${htmlAktualno}
-<section id="o-nas" class="razdelek ${pokaziAktualno ? 'razdelek-siv' : ''}">
+<section id="o-nas" class="razdelek %%B%%">
   <div class="vsebnik">
     ${h2('O nas')}
-    <div class="o-nas">
-      <div class="o-nas-besedilo">${odstavki(stran.o_nas)}</div>
-      <dl class="dejstva">${(stran.dejstva || []).map((d) => `<div><dt>${e(d.oznaka)}</dt><dd>${e(d.vrednost)}</dd></div>`).join('')}</dl>
+    <div class="o-nas-besedilo">
+      ${odstavki(stran.o_nas)}
+      ${stran.o_nas_vec ? `<details class="vec"><summary>Preberi več</summary>${odstavki(stran.o_nas_vec)}</details>` : ''}
     </div>
-  </div>
-</section>
-
-<section id="nastopi" class="razdelek ${pokaziAktualno ? '' : 'razdelek-siv'}">
-  <div class="vsebnik">
-    ${h2('Kje nas slišite')}
-    <ul class="nastopi">${(stran.nastopi || []).map((n) => `<li><strong>${e(n.naziv)}</strong><span>${e(n.opis)}</span></li>`).join('')}</ul>
   </div>
 </section>
 ${htmlGalerija}${htmlObjave}${htmlSola}${htmlSponzorji}
@@ -308,8 +300,7 @@ ${htmlGalerija}${htmlObjave}${htmlSola}${htmlSponzorji}
     <div class="kontakt-notranjost">
       <div class="kontakt-uvod">
         <h2>Kontakt</h2>
-        <p>${e(stran.kontakt_uvod)}</p>
-        <a class="gumb" href="mailto:${e(stran.eposta)}">Pošljite povpraševanje</a>
+        <a class="gumb" href="mailto:${e(stran.eposta)}">Pišite nam</a>
       </div>
       <dl class="kontakt-podatki">
         <div><dt>Naslov</dt><dd>${e(stran.naslov)}<br><a class="manjse" href="${zemljevid}" target="_blank" rel="noopener">Odpri zemljevid</a></dd></div>
@@ -332,6 +323,9 @@ ${htmlGalerija}${htmlObjave}${htmlSola}${htmlSponzorji}
 </body>
 </html>
 `;
+  // izmenični ozadji razdelkov (bela / siva), glede na to, kateri razdelki so vklopljeni
+  let n = 0;
+  const html = hrbet.replace(/%%B%%/g, () => (n++ % 2 ? 'razdelek-siv' : ''));
   await fs.writeFile(path.join(IZHOD, 'index.html'), html);
   await fs.writeFile(path.join(IZHOD, '.nojekyll'), '');
   if (TESTNA) await fs.writeFile(path.join(IZHOD, 'robots.txt'), 'User-agent: *\nDisallow: /\n');

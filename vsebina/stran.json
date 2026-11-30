@@ -1,29 +1,10 @@
 {
   "spletni_naslov": "https://godba-vodice.si",
-  "opis_za_deljenje": "Pihalni orkester iz Vodic. Na koncertnih odrih, v sprevodih in na vaških praznikih igramo od leta 1922.",
-  "uvod": "Pihalni orkester iz Vodic. Na koncertnih odrih, v sprevodih in na vaških praznikih igramo od leta 1922.",
+  "opis_za_deljenje": "Godba Vodice – pihalna godba iz Vodic, ki igra že od leta 1922.",
   "naslovna_slika": "slike/naslovna.jpg",
   "naslovna_opis": "Godba Vodice na odru med koncertom, pred njo dirigent",
-  "o_nas": "Godba Vodice je ljubiteljski pihalni orkester z več kot stoletno tradicijo. Ustanovil jo je kapelnik Kaiser, po rodu Čeh, leta 2022 pa smo stoletnico praznovali z božično-novoletnim koncertom v Cankarjevem domu.\n\nDanes nas vodi dirigent in kapelnik Igor Dajčman. V godbi igrajo glasbeniki vseh generacij, zato so vaje in nastopi tudi veselo druženje. Nekaj mlajših članov prihaja iz Godbene glasbene šole, ki deluje v okviru društva.\n\nIgramo koračnice, koncertne skladbe, dixieland, priredbe narodno-zabavne glasbe, zimzelene melodije in filmsko glasbo. Zato nas vabijo na krajevne praznike, gasilske prireditve in parade, revije pihalnih orkestrov in osebna praznovanja, doma in čez mejo.",
-  "dejstva": [
-    { "oznaka": "Igramo od", "vrednost": "leta 1922" },
-    { "oznaka": "Dirigent in kapelnik", "vrednost": "Igor Dajčman" },
-    { "oznaka": "Aktivni člani", "vrednost": "38" },
-    { "oznaka": "Zgoščenki", "vrednost": "Vesela družba (1996) in Pod vodiškimi lipami (2016)" },
-    { "oznaka": "Status", "vrednost": "Nevladna organizacija na področju kulture" }
-  ],
-  "nastopi": [
-    { "naziv": "Božično-novoletni koncert", "opis": "vsako leto decembra" },
-    { "naziv": "Praznik češenj", "opis": "Goriška Brda" },
-    { "naziv": "Dnevi narodnih noš", "opis": "Kamnik" },
-    { "naziv": "Pokal Vitranc", "opis": "Kranjska Gora, uradna godba tekmovanja" },
-    { "naziv": "Srečanje pevskih zborov", "opis": "Šentvid pri Stični" },
-    { "naziv": "Revije pihalnih orkestrov", "opis": "skupaj z drugimi godbami" },
-    { "naziv": "Cankarjev dom", "opis": "jubilejni koncert ob stoletnici, 2022" },
-    { "naziv": "Televizija", "opis": "oddaji Na zdravje in Raketa na planetu" },
-    { "naziv": "Gasilske prireditve in parade", "opis": "v Vodicah in okolici" }
-  ],
-  "kontakt_uvod": "Pripravljate krajevni praznik, gasilsko prireditev, poroko ali rojstnodnevno praznovanje? Pišite nam in dogovorili se bomo za nastop.",
+  "o_nas": "Godba Vodice sodi v srednjo generacijo pihalnih godb, saj njeni začetki segajo v dvajseta leta prejšnjega stoletja. Prvi kapelnik in ustanovitelj je bil gospod Kaiser, po rodu Čeh. Od takrat naprej se je pri godbi zamenjalo veliko glasbenikov, dirigentov oziroma kapelnikov.\n\nDanes delo dirigenta in kapelnika opravlja gospod Igor Dajčman, ki je prevzel Vodiško godbo pred šestindvajsetimi leti.",
+  "o_nas_vec": "V času obstoja godbe se je program izvajanja spreminjal. Koračnicam, ki so bile strogo edini repertoar, so se pridružile koncertne skladbe, tem potpuriji, nato so prišle živahne dixieland skladbe, priredbe narodno-zabavnih ansamblov in vedno zelene melodije ter filmska glasba. Prav zato Godba Vodice ni strogo klasična godba. Zaradi njene raznolikosti jo vabijo ne samo na dogodke lokalne ravni, ampak se njeno igranje sliši tudi čez meje občine in države. Igramo na revijah pihalnih orkestrov, prisotni smo na množičnih prireditvah, kot so srečanje pevskih zborov v Šentvidu pri Stični, Praznik češenj v Goriških Brdih in dnevi narodnih noš v Kamniku, ter smo uradna godba smučarskega pokala Vitranc v Kranjski Gori. Udeležili smo se raznih televizijskih oddaj in tekmovanj, kot sta Na zdravje in Raketa na planetu, kjer smo z ansamblom Gašperji predstavili napitnico in poskočnico Dej še dva deci. Dobrodošli smo na vseh kulturnih srečanjih, gasilskih prireditvah in paradah, odzovemo pa se tudi na povabila na osebna praznovanja. Skratka povsod, kjer je prijetna družba, veselje in želja po glasbi in dobrem razpoloženju.\n\nNajvečji dosežki društva so povezani z vsakoletnim božično-novoletnim koncertom, kjer zvoki inštrumentov pričarajo poseben večer, sestavljen iz najrazličnejših žanrov orkestrske glasbe. Med trajne dosežke vsekakor sodita zgoščenki Vesela družba, izdana leta 1996, in novejša Pod vodiškimi lipami, izdana leta 2016, ter pridobitev statusa nevladne organizacije na področju kulture v Republiki Sloveniji.\n\nGodbo Vodice sestavlja osemintrideset aktivnih članov, ki se z glasbo ukvarjajo ljubiteljsko, zato so tudi vaje in nastopi veselo druženje različnih generacij. V godbi sodeluje kar nekaj mladih glasbenikov, ki so plod nekdanje glasbene šole Mateja Hubada iz Vodic, in nekaj, ki so plod nove Godbene glasbene šole, ki deluje v okviru društva.\n\nLeta 2022 je Godba Vodice praznovala 100. obletnico delovanja. Ob visokem jubileju je gostovala na otvoritvi poletne sezone na otoku Murter na Hrvaškem in koncertirala s Slovenskimi muzikanti, osrednji dogodek pa je bil božično-novoletni koncert 17. decembra 2022 v Cankarjevem domu, hramu slovenske kulture.",
   "naslov": "Kopitarjev trg 1, 1217 Vodice",
   "telefon": "051 602 239",
   "eposta": "info@godba-vodice.si",
