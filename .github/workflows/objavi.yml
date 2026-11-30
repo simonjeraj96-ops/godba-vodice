@@ -30,6 +30,8 @@ jobs:
           cache: npm
       - run: npm ci
       - run: node zgradi.mjs
+        env:
+          TESTNA: '1'   # testna stran na GitHub Pages – skrita pred Googlom
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site

@@ -12,6 +12,8 @@ import { fileURLToPath } from 'node:url';
 const KOREN = path.dirname(fileURLToPath(import.meta.url));
 const IZHOD = path.join(KOREN, '_site');
 const PREDPOMNILNIK = path.join(KOREN, '.predpomnilnik');
+// TESTNA=1: testna različica (GitHub Pages) – Google je ne indeksira.
+const TESTNA = process.env.TESTNA === '1';
 
 let sharp = null;
 try { sharp = (await import('sharp')).default; } catch { console.warn('Opozorilo: sharp ni nameščen, slike bodo kopirane brez pomanjšanja (zaženite npm install).'); }
@@ -244,7 +246,7 @@ async function zgradi() {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Godba Vodice – pihalni orkester od leta 1922</title>
+${TESTNA ? '<meta name="robots" content="noindex, nofollow">\n' : ''}<title>Godba Vodice – pihalni orkester od leta 1922</title>
 <meta name="description" content="${e(stran.opis_za_deljenje)}">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="sl_SI">
@@ -332,6 +334,7 @@ ${htmlGalerija}${htmlObjave}${htmlSola}${htmlSponzorji}
 `;
   await fs.writeFile(path.join(IZHOD, 'index.html'), html);
   await fs.writeFile(path.join(IZHOD, '.nojekyll'), '');
+  if (TESTNA) await fs.writeFile(path.join(IZHOD, 'robots.txt'), 'User-agent: *\nDisallow: /\n');
   console.log(`Stran zgrajena v _site/ (${narejene.size} slik).`);
 }
 
