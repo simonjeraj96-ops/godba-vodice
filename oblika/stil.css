@@ -42,7 +42,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 .glava nav { display: flex; flex-wrap: wrap; gap: 0 var(--space-xl); }
 .glava nav a {
   color: var(--color-on-night); text-decoration: none; font-weight: 600; font-size: var(--text-xl);
-  padding: var(--space-sm) 0; border-bottom: 3px solid transparent;
+  padding: var(--space-sm) 0; border-bottom: 3px solid transparent; white-space: nowrap;
   transition: border-color var(--dur-short) var(--ease-out);
 }
 .glava nav a:hover { border-bottom-color: var(--color-accent); }
@@ -166,9 +166,9 @@ ul { margin: 0; padding: 0; list-style: none; }
 }
 @media (max-width: 40rem) {
   .glava { position: static; }
-  .glava-notranjost { min-height: 0; padding-block: var(--space-xs); gap: var(--space-xs) var(--space-md); flex-wrap: nowrap; }
+  .glava-notranjost { min-height: 0; padding-block: var(--space-xs); gap: var(--space-xs) var(--space-md); }
   .glava-logo img { height: 36px; }
-  .glava nav { gap: 0 var(--space-sm); flex-wrap: nowrap; }
+  .glava nav { gap: 0 var(--space-sm); }
   .glava nav a { font-size: var(--text-md); }
   .gumb, .vec summary { width: 100%; }
   .vec summary { justify-content: center; }
