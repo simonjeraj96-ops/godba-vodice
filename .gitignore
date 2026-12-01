@@ -3,3 +3,4 @@ _site/
 .predpomnilnik/
 .ftp-deploy-sync-state.json
 .claude/
+.hallmark/

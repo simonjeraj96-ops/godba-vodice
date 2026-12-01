@@ -114,11 +114,18 @@ async function zgradi() {
   const pokaziSolo = sola.prikazi === true;
 
   // statične datoteke
-  for (const f of ['stil.css', 'stran.js']) await fs.copyFile(path.join(KOREN, 'oblika', f), path.join(IZHOD, f));
+  await fs.copyFile(path.join(KOREN, 'oblika', 'stran.js'), path.join(IZHOD, 'stran.js'));
   await fs.copyFile(path.join(KOREN, 'slike', 'ikona.png'), path.join(IZHOD, 'ikona.png'));
-  await kopirajPisave();
+  const pisaveCss = await kopirajPisave();
+  // en sam slogovni list: žig, pisave, žetoni, osnova, nato stran
+  const beriStil = (f) => fs.readFile(path.join(KOREN, 'oblika', f), 'utf8');
+  const stil = await beriStil('stil.css');
+  const iz = stil.indexOf('@import url("./tokens.css");');
+  const zaImport = stil.indexOf(String.fromCharCode(10), stil.indexOf('@import url("./base.css");')) + 1;
+  const NL = String.fromCharCode(10);
+  await fs.writeFile(path.join(IZHOD, 'stil.css'), stil.slice(0, iz) + pisaveCss + (await beriStil('tokens.css')) + NL + (await beriStil('base.css')) + NL + stil.slice(zaImport));
 
-  const naslovna = await slika(stran.naslovna_slika, [900, 1600]);
+  const naslovna = await slika(stran.naslovna_slika, [900, 1600, 2400]);
   const logo = await slika('slike/logo.png', [320]);
 
   // slika za deljenje na Facebooku (1200 × 630, JPG)
@@ -146,7 +153,7 @@ async function zgradi() {
       .filter(([, v]) => v).map(([k, v]) => `<div><dt>${k}</dt><dd>${e(v)}</dd></div>`).join('');
     htmlAktualno = `
 <section id="aktualno" class="razdelek %%B%%">
-  <div class="vsebnik">
+  <div class="container">
     ${h2('Aktualno')}
     <div class="aktualno">
       ${plakat ? `<a class="plakat" href="${plakat.velika}" data-povecaj="aktualno">${img(plakat, `Plakat: ${aktualno.naslov}`, '(min-width: 760px) 380px, 100vw')}</a>` : ''}
@@ -168,13 +175,23 @@ async function zgradi() {
   let htmlGalerija = '';
   if (galerija.length) {
     const kos = [];
+    // 4 stolpci, prva slika zavzame 2 x 2 polji; nekaj slik razširimo, da zadnja vrstica ni nepopolna
+    const polja = 4 + (galerija.length - 1);
+    const dodatno = (4 - (polja % 4)) % 4;
+    const sirokeIndeksi = new Set();
+    for (let k = 0, i = 4; k < dodatno; k++, i += 3) sirokeIndeksi.add(i);
+    let i = 0;
     for (const g of galerija) {
-      const s = await slika(g.slika, [480, 1600]);
-      if (s) kos.push(`<a href="${s.velika}" data-povecaj="galerija">${img({ ...s, srcset: '' }, g.opis || 'Godba Vodice', '', ' loading="lazy"')}</a>`);
+      const s = await slika(g.slika, [640, 1600]);
+      const razred = i === 0 ? ' class="velik"' : sirokeIndeksi.has(i) ? ' class="sirok"' : '';
+      // velika slika dobi vse različice, majhne le najmanjšo
+      const slikaHtml = i === 0 ? img(s, g.opis || 'Godba Vodice', '(min-width: 960px) 50vw, 100vw', ' loading="lazy"') : img({ ...s, srcset: '' }, g.opis || 'Godba Vodice', '', ' loading="lazy"');
+      if (s) kos.push(`<a${razred} href="${s.velika}" data-povecaj="galerija">${slikaHtml}</a>`);
+      i++;
     }
     htmlGalerija = `
-<section id="galerija" class="razdelek %%B%%">
-  <div class="vsebnik">
+<section id="galerija" class="razdelek %%T%%">
+  <div class="container">
     ${h2('Galerija')}
     <div class="galerija">${kos.join('')}</div>
   </div>
@@ -192,7 +209,7 @@ async function zgradi() {
     }
     htmlObjave = `
 <section id="druzbena" class="razdelek %%B%%">
-  <div class="vsebnik">
+  <div class="container">
     <div class="naslov-vrstica">${h2('Pri nas se dogaja')}<div class="povezave">${omrezja.map(([n, u]) => `<a href="${e(u)}" target="_blank" rel="noopener">${n}</a>`).join('')}</div></div>
     <div class="objave">${kos.join('')}</div>
   </div>
@@ -205,7 +222,7 @@ async function zgradi() {
     const s = sola.slika ? await slika(sola.slika, [500, 1000]) : null;
     htmlSola = `
 <section id="sola" class="razdelek %%B%%">
-  <div class="vsebnik">
+  <div class="container">
     ${h2('Godbena glasbena šola')}
     <div class="aktualno">
       ${s ? `<a class="plakat" href="${s.velika}" data-povecaj="sola">${img(s, sola.naslov, '(min-width: 760px) 380px, 100vw', ' loading="lazy"')}</a>` : ''}
@@ -230,7 +247,7 @@ async function zgradi() {
     }
     htmlSponzorji = `
 <section id="sponzorji" class="razdelek %%B%%">
-  <div class="vsebnik">
+  <div class="container">
     ${h2('Sponzorji in podporniki')}
     <p>Za podporo pri delovanju godbe se iskreno zahvaljujemo:</p>
     <div class="sponzorji">${kos.join('')}</div>
@@ -246,7 +263,7 @@ async function zgradi() {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-${TESTNA ? '<meta name="robots" content="noindex, nofollow">\n' : ''}<title>Godba Vodice – pihalni orkester od leta 1922</title>
+${TESTNA ? '<meta name="robots" content="noindex, nofollow">\n' : ''}<title>Godba Vodice: pihalni orkester od leta 1922</title>
 <meta name="description" content="${e(stran.opis_za_deljenje)}">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="sl_SI">
@@ -256,39 +273,37 @@ ${TESTNA ? '<meta name="robots" content="noindex, nofollow">\n' : ''}<title>Godb
 <meta property="og:url" content="${e(stran.spletni_naslov)}">
 ${ogSlika ? `<meta property="og:image" content="${ogSlika}">\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n<meta name="twitter:card" content="summary_large_image">` : ''}
 <link rel="icon" href="ikona.png">
-<link rel="stylesheet" href="pisave/pisave.css">
 <link rel="stylesheet" href="stil.css">
 </head>
 <body>
 
 <header class="glava">
-  <div class="vsebnik glava-notranjost">
+  <div class="container glava-notranjost">
     <a class="glava-logo" href="#vrh">${logo ? img(logo, 'Godba Vodice 1922', '', '') : 'Godba Vodice'}</a>
     <nav aria-label="Glavni meni">${meni.map(([h, t]) => `<a href="${h}">${t}</a>`).join('')}</nav>
   </div>
 </header>
 
 <main>
-<section id="vrh" class="vrh">
-  <div class="vsebnik vrh-notranjost">
+<section id="vrh" class="vrh na-temnem">
+  <div class="container vrh-notranjost">
     <div class="vrh-besedilo">
       <h1>Godba<br>Vodice</h1>
       <div class="gumbi">
         <a class="gumb" href="#kontakt">Kontakt</a>
-        ${pokaziAktualno ? '<a class="gumb gumb-svetla-obroba" href="#aktualno">Naslednji koncert</a>' : ''}
+        ${pokaziAktualno ? '<a class="gumb gumb-obroba" href="#aktualno">Naslednji koncert</a>' : ''}
       </div>
     </div>
-    <div class="vrh-slika">${img(naslovna, stran.naslovna_opis, '(min-width: 900px) 60vw, 100vw', ' fetchpriority="high"')}</div>
   </div>
-  <div class="crte" aria-hidden="true"></div>
+  <div class="vrh-slika">${img(naslovna, stran.naslovna_opis, '(min-width: 960px) 75vw, 100vw', ' fetchpriority="high"')}</div>
 </section>
 ${htmlAktualno}
 <section id="o-nas" class="razdelek %%B%%">
-  <div class="vsebnik">
+  <div class="container o-nas">
     ${h2('O nas')}
     <div class="o-nas-besedilo">
       ${odstavki(stran.o_nas)}
-      ${stran.o_nas_vec ? `<details class="vec"><summary>Preberi več</summary>${odstavki(stran.o_nas_vec)}</details>` : ''}
+      ${stran.o_nas_vec ? `<details class="vec"><summary>Preberi več</summary><div class="vec-besedilo">${odstavki(stran.o_nas_vec)}</div></details>` : ''}
     </div>
   </div>
 </section>
@@ -296,9 +311,9 @@ ${htmlGalerija}${htmlObjave}${htmlSola}${htmlSponzorji}
 </main>
 
 <footer id="kontakt" class="kontakt">
-  <div class="vsebnik">
-    <div class="kontakt-notranjost">
-      <div class="kontakt-uvod">
+  <div class="container">
+    <div class="kontakt-mreza">
+      <div class="kontakt-glava">
         <h2>Kontakt</h2>
         <a class="gumb" href="mailto:${e(stran.eposta)}">Pišite nam</a>
       </div>
@@ -309,15 +324,15 @@ ${htmlGalerija}${htmlObjave}${htmlSola}${htmlSponzorji}
         ${omrezja.length ? `<div><dt>Spremljajte nas</dt><dd class="omrezja">${omrezja.map(([n, u]) => `<a href="${e(u)}" target="_blank" rel="noopener">${n}</a>`).join('')}</dd></div>` : ''}
       </dl>
     </div>
-    <div class="noga"><span>© Godbeno društvo Vodice</span><span>${e(stran.naslov)}</span></div>
+    <div class="noga"><span>© Godbeno društvo Vodice</span></div>
   </div>
 </footer>
 
 <dialog class="povecava" aria-label="Povečana slika">
-  <img alt="">
-  <button class="povecava-zapri" aria-label="Zapri">×</button>
-  <button class="povecava-nazaj" aria-label="Prejšnja slika">‹</button>
-  <button class="povecava-naprej" aria-label="Naslednja slika">›</button>
+  <img alt="" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=">
+  <button class="povecava-zapri" aria-label="Zapri"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <button class="povecava-nazaj" aria-label="Prejšnja slika"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <button class="povecava-naprej" aria-label="Naslednja slika"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
 </dialog>
 <script src="stran.js" defer></script>
 </body>
@@ -325,7 +340,7 @@ ${htmlGalerija}${htmlObjave}${htmlSola}${htmlSponzorji}
 `;
   // izmenični ozadji razdelkov (bela / siva), glede na to, kateri razdelki so vklopljeni
   let n = 0;
-  const html = hrbet.replace(/%%B%%/g, () => (n++ % 2 ? 'razdelek-siv' : ''));
+  const html = hrbet.replace(/%%([BT])%%/g, (_, v) => (v === 'T' ? ((n = 0), 'razdelek-temen') : (n++ % 2 ? 'razdelek-siv' : '')));
   await fs.writeFile(path.join(IZHOD, 'index.html'), html);
   await fs.writeFile(path.join(IZHOD, '.nojekyll'), '');
   if (TESTNA) await fs.writeFile(path.join(IZHOD, 'robots.txt'), 'User-agent: *\nDisallow: /\n');
@@ -336,7 +351,7 @@ ${htmlGalerija}${htmlObjave}${htmlSola}${htmlSponzorji}
 async function kopirajPisave() {
   const cilj = path.join(IZHOD, 'pisave');
   await fs.mkdir(cilj, { recursive: true });
-  const nabor = [['barlow', [400, 500, 600]], ['barlow-condensed', [600, 700]]];
+  const nabor = [['barlow', [400, 600]], ['barlow-condensed', [700]]];
   let css = '';
   for (const [ime, debeline] of nabor) {
     const mapa = path.join(KOREN, 'node_modules', '@fontsource', ime, 'files');
@@ -349,11 +364,11 @@ async function kopirajPisave() {
       ]) {
         const f = `${ime}-${podnabor}-${d}-normal.woff2`;
         await fs.copyFile(path.join(mapa, f), path.join(cilj, f));
-        css += `@font-face{font-family:'${druzina}';font-style:normal;font-weight:${d};font-display:swap;src:url(${f}) format('woff2');unicode-range:${obseg}}\n`;
+        css += `@font-face{font-family:'${druzina}';font-style:normal;font-weight:${d};font-display:swap;src:url(pisave/${f}) format('woff2');unicode-range:${obseg}}\n`;
       }
     }
   }
-  await fs.writeFile(path.join(cilj, 'pisave.css'), css);
+  return css;
 }
 
 await zgradi();

@@ -34,3 +34,12 @@
     if (d.key === 'ArrowRight') pokazi(indeks + 1);
   });
 })();
+
+// »Preberi več« postane »Skrij«, ko je besedilo odprto
+(function () {
+  var vec = document.querySelector('.vec');
+  if (!vec) return;
+  var povzetek = vec.querySelector('summary');
+  var odprto = povzetek.textContent;
+  vec.addEventListener('toggle', function () { povzetek.textContent = vec.open ? 'Skrij' : odprto; });
+})();
