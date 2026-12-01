@@ -54,7 +54,7 @@ content:
     path: vsebina/druzbena.json
     format: json
     fields:
-      - { name: prikazi_facebook, label: Pokaži okno z objavami s Facebooka (naloži se šele na klik), type: boolean }
+      - { name: prikazi_facebook, label: Pokaži okno z objavami s Facebooka, type: boolean }
       - name: objave
         label: Dodatne slike z objav (neobvezno) (če je prazno, se razdelek ne pokaže)
         type: object
@@ -94,6 +94,6 @@ content:
       - { name: eposta, label: E-pošta, type: string }
       - { name: facebook, label: Facebook (povezava), type: string }
       - { name: instagram, label: Instagram (povezava), type: string }
-      - { name: youtube, label: YouTube kanal (povezava; prazno = ne pokaži), type: string }
+      - { name: youtube, label: YouTube (povezava; prazno = ne pokaži), type: string }
       - { name: opis_za_deljenje, label: Opis ob deljenju na Facebooku, type: text }
       - { name: spletni_naslov, label: Spletni naslov strani, type: string }

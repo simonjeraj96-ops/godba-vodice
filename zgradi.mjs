@@ -37,6 +37,20 @@ function odstavki(besedilo = '') {
   }).join('\n');
 }
 
+const IKONE = {
+  facebook: 'M15 3h-2.5A4.5 4.5 0 0 0 8 7.5V10H5v4h3v7h4v-7h3l1-4h-4V7.5c0-.3.2-.5.5-.5H15z',
+  instagram: '<rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.2 6.8h.01"/>',
+  youtube: '<rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10 9.2v5.6l4.8-2.8z"/>',
+  naslov: 'M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11z M12 12.2a2.4 2.4 0 1 0 0-4.8 2.4 2.4 0 0 0 0 4.8z',
+  telefon: 'M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z',
+  eposta: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/>',
+};
+const ikona = (ime) => {
+  const d = IKONE[ime];
+  const notranjost = d.startsWith('<') ? d : `<path d="${d}"/>`;
+  return `<svg class="ikona" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${notranjost}</svg>`;
+};
+
 const pot = (p = '') => String(p).replace(/^\/+/, '');
 const zunanja = (url) => /^https?:/.test(url) ? ' target="_blank" rel="noopener"' : '';
 
@@ -200,7 +214,7 @@ async function zgradi() {
   }
 
   // --- Družbena omrežja ---
-  const omrezja = [['Facebook', stran.facebook], ['Instagram', stran.instagram], ['YouTube', stran.youtube]].filter(([, u]) => u);
+  const omrezja = [['Facebook', stran.facebook, 'facebook'], ['Instagram', stran.instagram, 'instagram'], ['YouTube', stran.youtube, 'youtube']].filter(([, u]) => u);
   let htmlObjave = '';
   const fbVtic = druzbena.prikazi_facebook === true && stran.facebook;
   if (objave.length || fbVtic) {
@@ -209,16 +223,16 @@ async function zgradi() {
       const s = await slika(o.slika, [480]);
       if (s) kos.push(`<a href="${e(o.povezava || stran.facebook)}" target="_blank" rel="noopener">${img(s, o.opis || 'Objava Godbe Vodice', '', ' loading="lazy"')}</a>`);
     }
-    const fbUrl = fbVtic ? `https://www.facebook.com/plugins/page.php?href=${encodeURIComponent(stran.facebook)}&tabs=timeline&width=500&height=640&small_header=true&adapt_container_width=true&hide_cover=false&show_facepile=false` : '';
+    const fbUrl = fbVtic ? `https://www.facebook.com/plugins/page.php?href=${encodeURIComponent(stran.facebook)}&tabs=timeline&width=500&height=800&small_header=true&adapt_container_width=true&hide_cover=false&show_facepile=false` : '';
     htmlObjave = `
 <section id="druzbena" class="razdelek %%B%%">
   <div class="container druzbena">
     <div class="druzbena-glava">
-      ${h2('Pri nas se dogaja')}
-      <div class="povezave">${omrezja.map(([n, u]) => `<a href="${e(u)}" target="_blank" rel="noopener">${n}</a>`).join('')}</div>
+      ${h2('Kje nas najdete')}
+      <div class="omrezja-gumbi">${omrezja.map(([n, u, i], k) => `<a class="gumb${k === 0 ? '' : ' gumb-obroba'}" href="${e(u)}" target="_blank" rel="noopener">${ikona(i)}${n}</a>`).join('')}</div>
     </div>
     <div class="druzbena-telo">
-      ${fbVtic ? `<div class="vgradnja" data-src="${e(fbUrl)}" data-naslov="Objave Godbe Vodice na Facebooku" data-visina="640"><div class="vgradnja-vsebina"><button class="gumb gumb-obroba" type="button">Prikaži objave</button><p>Objave se naložijo s Facebooka šele, ko jih prikažete. Do takrat se s Facebookom ne poveže nič.</p></div></div>` : ''}
+      ${fbVtic ? `<iframe class="fb-okno" src="${e(fbUrl)}" title="Objave Godbe Vodice na Facebooku" width="500" height="800" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>` : ''}
       ${kos.length ? `<div class="objave">${kos.join('')}</div>` : ''}
     </div>
   </div>
@@ -301,7 +315,7 @@ ${ogSlika ? `<meta property="og:image" content="${ogSlika}">\n<meta property="og
     <div class="vrh-besedilo">
       <h1>Godba<br>Vodice</h1>
       <div class="gumbi">
-        <a class="gumb" href="#kontakt">Kontakt</a>
+        <a class="gumb gumb-velik" href="#kontakt">Kontakt</a>
         ${pokaziAktualno ? '<a class="gumb gumb-obroba" href="#aktualno">Naslednji koncert</a>' : ''}
       </div>
     </div>
@@ -329,13 +343,13 @@ ${htmlGalerija}${htmlObjave}${htmlSola}${htmlSponzorji}
         <a class="gumb" href="mailto:${e(stran.eposta)}">Pišite nam</a>
       </div>
       <dl class="kontakt-podatki">
-        <div><dt>Naslov</dt><dd>${e(stran.naslov)}<br><a class="manjse" href="${zemljevid}" target="_blank" rel="noopener">Odpri zemljevid</a></dd></div>
-        ${tel ? `<div><dt>Telefon</dt><dd><a href="tel:${tel}">${e(stran.telefon)}</a></dd></div>` : ''}
-        <div><dt>E-pošta</dt><dd><a href="mailto:${e(stran.eposta)}">${e(stran.eposta)}</a></dd></div>
-        ${omrezja.length ? `<div><dt>Spremljajte nas</dt><dd class="omrezja">${omrezja.map(([n, u]) => `<a href="${e(u)}" target="_blank" rel="noopener">${n}</a>`).join('')}</dd></div>` : ''}
+        <div><dt>${ikona('naslov')}Naslov</dt><dd>${e(stran.naslov)}<br><a class="manjse" href="${zemljevid}" target="_blank" rel="noopener">Odpri zemljevid</a></dd></div>
+        ${tel ? `<div><dt>${ikona('telefon')}Telefon</dt><dd><a href="tel:${tel}">${e(stran.telefon)}</a></dd></div>` : ''}
+        <div><dt>${ikona('eposta')}E-pošta</dt><dd><a href="mailto:${e(stran.eposta)}">${e(stran.eposta)}</a></dd></div>
+        ${omrezja.length ? `<div><dt>${ikona('facebook')}Spremljajte nas</dt><dd class="omrezja">${omrezja.map(([n, u]) => `<a href="${e(u)}" target="_blank" rel="noopener">${n}</a>`).join('')}</dd></div>` : ''}
       </dl>
+      ${zemljevidVgrajen ? `<div class="kontakt-zemljevid"><iframe src="${e(zemljevidVgrajen)}" title="Zemljevid: ${e(stran.naslov)}" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>` : ''}
     </div>
-    ${zemljevidVgrajen ? `<div class="vgradnja vgradnja-zemljevid" data-src="${e(zemljevidVgrajen)}" data-naslov="Zemljevid: ${e(stran.naslov)}" data-visina="360"><div class="vgradnja-vsebina"><button class="gumb" type="button">Prikaži zemljevid</button><p>Zemljevid se naloži z OpenStreetMap šele, ko ga prikažete.</p></div></div>` : ''}
     <div class="noga"><span>© Godbeno društvo Vodice</span></div>
   </div>
 </footer>
