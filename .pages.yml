@@ -54,8 +54,9 @@ content:
     path: vsebina/druzbena.json
     format: json
     fields:
+      - { name: prikazi_facebook, label: Pokaži okno z objavami s Facebooka (naloži se šele na klik), type: boolean }
       - name: objave
-        label: Objave s Facebooka/Instagrama (če je prazno, se razdelek ne pokaže)
+        label: Dodatne slike z objav (neobvezno) (če je prazno, se razdelek ne pokaže)
         type: object
         list: true
         fields:

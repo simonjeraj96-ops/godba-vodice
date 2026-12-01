@@ -43,3 +43,21 @@
   var odprto = povzetek.textContent;
   vec.addEventListener('toggle', function () { povzetek.textContent = vec.open ? 'Skrij' : odprto; });
 })();
+
+// Vgrajene vsebine (zemljevid, Facebook) se naložijo šele na klik, zato brez klika ni piškotkov tretjih strani
+(function () {
+  document.querySelectorAll('.vgradnja').forEach(function (okvir) {
+    var gumb = okvir.querySelector('button');
+    if (!gumb) return;
+    gumb.addEventListener('click', function () {
+      var okno = document.createElement('iframe');
+      okno.src = okvir.dataset.src;
+      okno.title = okvir.dataset.naslov;
+      okno.loading = 'lazy';
+      okno.referrerPolicy = 'strict-origin-when-cross-origin';
+      okno.style.height = okvir.dataset.visina + 'px';
+      okvir.classList.add('nalozeno');
+      okvir.replaceChildren(okno);
+    });
+  });
+})();

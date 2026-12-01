@@ -107,7 +107,8 @@ async function zgradi() {
   const aktualno = await beri('aktualno.json');
   const sola = await beri('sola.json');
   const galerija = (await beri('galerija.json')).slike || [];
-  const objave = (await beri('druzbena.json')).objave || [];
+  const druzbena = await beri('druzbena.json');
+  const objave = druzbena.objave || [];
   const sponzorji = (await beri('sponzorji.json')).sponzorji || [];
 
   const pokaziAktualno = aktualno.prikazi === true;
@@ -201,17 +202,25 @@ async function zgradi() {
   // --- Družbena omrežja ---
   const omrezja = [['Facebook', stran.facebook], ['Instagram', stran.instagram], ['YouTube', stran.youtube]].filter(([, u]) => u);
   let htmlObjave = '';
-  if (objave.length) {
+  const fbVtic = druzbena.prikazi_facebook === true && stran.facebook;
+  if (objave.length || fbVtic) {
     const kos = [];
     for (const o of objave) {
       const s = await slika(o.slika, [480]);
       if (s) kos.push(`<a href="${e(o.povezava || stran.facebook)}" target="_blank" rel="noopener">${img(s, o.opis || 'Objava Godbe Vodice', '', ' loading="lazy"')}</a>`);
     }
+    const fbUrl = fbVtic ? `https://www.facebook.com/plugins/page.php?href=${encodeURIComponent(stran.facebook)}&tabs=timeline&width=500&height=640&small_header=true&adapt_container_width=true&hide_cover=false&show_facepile=false` : '';
     htmlObjave = `
 <section id="druzbena" class="razdelek %%B%%">
-  <div class="container">
-    <div class="naslov-vrstica">${h2('Pri nas se dogaja')}<div class="povezave">${omrezja.map(([n, u]) => `<a href="${e(u)}" target="_blank" rel="noopener">${n}</a>`).join('')}</div></div>
-    <div class="objave">${kos.join('')}</div>
+  <div class="container druzbena">
+    <div class="druzbena-glava">
+      ${h2('Pri nas se dogaja')}
+      <div class="povezave">${omrezja.map(([n, u]) => `<a href="${e(u)}" target="_blank" rel="noopener">${n}</a>`).join('')}</div>
+    </div>
+    <div class="druzbena-telo">
+      ${fbVtic ? `<div class="vgradnja" data-src="${e(fbUrl)}" data-naslov="Objave Godbe Vodice na Facebooku" data-visina="640"><div class="vgradnja-vsebina"><button class="gumb gumb-obroba" type="button">Prikaži objave</button><p>Objave se naložijo s Facebooka šele, ko jih prikažete. Do takrat se s Facebookom ne poveže nič.</p></div></div>` : ''}
+      ${kos.length ? `<div class="objave">${kos.join('')}</div>` : ''}
+    </div>
   </div>
 </section>`;
   }
@@ -256,7 +265,9 @@ async function zgradi() {
   }
 
   const tel = stran.telefon ? `+386${stran.telefon.replace(/\D/g, '').replace(/^0/, '')}` : '';
-  const zemljevid = `https://www.openstreetmap.org/search?query=${encodeURIComponent(stran.naslov)}`;
+  const lat = stran.zemljevid_lat, lon = stran.zemljevid_lon;
+  const zemljevid = lat ? `https://www.openstreetmap.org/?mlat=${lat}&mlon=${lon}#map=17/${lat}/${lon}` : `https://www.openstreetmap.org/search?query=${encodeURIComponent(stran.naslov)}`;
+  const zemljevidVgrajen = lat ? `https://www.openstreetmap.org/export/embed.html?bbox=${lon - 0.005}%2C${lat - 0.002}%2C${lon + 0.005}%2C${lat + 0.002}&layer=mapnik&marker=${lat}%2C${lon}` : '';
 
   const hrbet = `<!doctype html>
 <html lang="sl">
@@ -324,6 +335,7 @@ ${htmlGalerija}${htmlObjave}${htmlSola}${htmlSponzorji}
         ${omrezja.length ? `<div><dt>Spremljajte nas</dt><dd class="omrezja">${omrezja.map(([n, u]) => `<a href="${e(u)}" target="_blank" rel="noopener">${n}</a>`).join('')}</dd></div>` : ''}
       </dl>
     </div>
+    ${zemljevidVgrajen ? `<div class="vgradnja vgradnja-zemljevid" data-src="${e(zemljevidVgrajen)}" data-naslov="Zemljevid: ${e(stran.naslov)}" data-visina="360"><div class="vgradnja-vsebina"><button class="gumb" type="button">Prikaži zemljevid</button><p>Zemljevid se naloži z OpenStreetMap šele, ko ga prikažete.</p></div></div>` : ''}
     <div class="noga"><span>© Godbeno društvo Vodice</span></div>
   </div>
 </footer>
