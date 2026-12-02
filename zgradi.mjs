@@ -7,6 +7,7 @@ import fs from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import path from 'node:path';
 import http from 'node:http';
+import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 
 const KOREN = path.dirname(fileURLToPath(import.meta.url));
@@ -138,7 +139,12 @@ async function zgradi() {
   const iz = stil.indexOf('@import url("./tokens.css");');
   const zaImport = stil.indexOf(String.fromCharCode(10), stil.indexOf('@import url("./base.css");')) + 1;
   const NL = String.fromCharCode(10);
-  await fs.writeFile(path.join(IZHOD, 'stil.css'), stil.slice(0, iz) + pisaveCss + (await beriStil('tokens.css')) + NL + (await beriStil('base.css')) + NL + stil.slice(zaImport));
+  const stilVse = stil.slice(0, iz) + pisaveCss + (await beriStil('tokens.css')) + NL + (await beriStil('base.css')) + NL + stil.slice(zaImport);
+  await fs.writeFile(path.join(IZHOD, 'stil.css'), stilVse);
+  // številka različice v povezavi: brskalnik po objavi vedno dobi novo obliko, ne stare iz predpomnilnika
+  const razlicica = (vsebina) => crypto.createHash('sha1').update(vsebina).digest('hex').slice(0, 8);
+  const cssV = razlicica(stilVse);
+  const jsV = razlicica(await fs.readFile(path.join(KOREN, 'oblika', 'stran.js')));
 
   const naslovna = await slika(stran.naslovna_slika, [900, 1600, 2400]);
   const logo = await slika('slike/logo.png', [320]);
@@ -324,7 +330,7 @@ ${ogSlika ? `<meta property="og:image" content="${ogSlika}">\n<meta property="og
 ${TESTNA ? '' : `<link rel="canonical" href="${e(osnova)}">
 `}<script type="application/ld+json">${JSON.stringify(jsonLd).replace(/</g, '\\u003c')}</script>
 <link rel="icon" href="ikona.png">
-<link rel="stylesheet" href="stil.css">
+<link rel="stylesheet" href="stil.css?v=${cssV}">
 </head>
 <body>
 
@@ -387,7 +393,7 @@ ${htmlGalerija}${htmlObjave}${htmlSola}${htmlSponzorji}
   <button class="povecava-nazaj" aria-label="Prejšnja slika"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
   <button class="povecava-naprej" aria-label="Naslednja slika"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
 </dialog>
-<script src="stran.js" defer></script>
+<script src="stran.js?v=${jsV}" defer></script>
 </body>
 </html>
 `;
