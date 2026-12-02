@@ -178,6 +178,10 @@ ul { margin: 0; padding: 0; list-style: none; }
 .kontakt-podatki dt { display: flex; align-items: center; gap: var(--space-xs); font-size: var(--text-md); font-weight: 600; }
 .kontakt-podatki dd { font-family: var(--font-display); font-weight: 700; font-size: var(--text-xl); line-height: 1.15; overflow-wrap: break-word; min-width: 0; }
 .kontakt-podatki dd a { display: inline-block; padding: var(--space-xs) 0; text-decoration-thickness: 2px; }
+/* velik zaslon: desna stran je visoka toliko kot zemljevid (od njegovega zgornjega do spodnjega roba); na manjših sega navzgor do naslova */
+@media (min-width: 90rem) {
+  .kontakt-mreza { grid-template-areas: "glava ." "zemljevid podatki"; }
+}
 .kontakt-podatki .manjse { display: inline-block; margin-top: var(--space-xs); padding: var(--space-sm) 0; font-family: var(--font-body); font-weight: 600; font-size: var(--text-md); }
 .omrezja { display: flex; flex-wrap: wrap; gap: 0 var(--space-lg); }
 .noga { margin-top: auto; padding-top: var(--space-lg); border-top: var(--rule-hair) solid var(--color-accent-ink); font-size: var(--text-sm); }
