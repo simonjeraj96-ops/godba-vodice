@@ -138,8 +138,6 @@ ul { margin: 0; padding: 0; list-style: none; }
 .fb-odklep { display: none; }
 .fb-zaklenjen .fb-odklep { position: absolute; inset: 0; z-index: 1; display: flex; align-items: center; justify-content: center; padding: var(--space-md); border: 0; border-radius: var(--radius-card); background: transparent; font: inherit; cursor: pointer; }
 .fb-odklep span { display: inline-flex; align-items: center; min-height: 48px; padding: 0 var(--space-lg); border-radius: var(--radius-pill); background: var(--color-ink); color: var(--color-paper); font-weight: 600; font-size: var(--text-md); }
-.fb-zakleni { margin-top: calc(var(--space-md) - var(--space-xl)); }
-.fb-zakleni[hidden] { display: none; }
 
 /* velik zaslon: večji gumbi in večje okno s Facebooka. Okno ostane široko 500 px (toliko zahteva Facebook), povečamo ga s transform. */
 @media (min-width: 90rem) {
