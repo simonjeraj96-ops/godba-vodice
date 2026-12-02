@@ -105,3 +105,48 @@
     drsi(el);
   });
 })();
+
+// Okno s Facebooka: širina okna se prilagodi zaslonu (Facebook jo mora poznati vnaprej), na telefonu in tablici pa je okno
+// zaklenjeno, da drsenje strani gre mimo njega. Dotik ga odklene, dotik zunaj okna ali gumb »Končaj listanje« ga spet zaklene.
+(function () {
+  var rama = document.querySelector('.fb-rama');
+  var okno = rama && rama.querySelector('iframe');
+  if (!okno) return;
+
+  function prilagodi() {
+    var sirina = Math.max(180, Math.min(500, Math.round(okno.clientWidth)));
+    var naslov;
+    try { naslov = new URL(okno.src); } catch (napaka) { return; }
+    if (Number(naslov.searchParams.get('width')) === sirina) return;
+    naslov.searchParams.set('width', sirina);
+    naslov.searchParams.set('height', Math.max(130, Math.round(okno.clientHeight)));
+    okno.src = naslov.toString();
+  }
+  prilagodi();
+  var cakaj;
+  window.addEventListener('resize', function () { clearTimeout(cakaj); cakaj = setTimeout(prilagodi, 250); });
+
+  var odklep = document.createElement('button');
+  odklep.type = 'button';
+  odklep.className = 'fb-odklep';
+  odklep.innerHTML = '<span>Dotakni se za listanje objav</span>';
+  var zakleni = document.createElement('button');
+  zakleni.type = 'button';
+  zakleni.className = 'gumb gumb-obroba fb-zakleni';
+  zakleni.textContent = 'Končaj listanje';
+  zakleni.hidden = true;
+  rama.appendChild(odklep);
+  rama.insertAdjacentElement('afterend', zakleni);
+
+  var zaklepaj = window.matchMedia('(max-width: 60rem), (hover: none)');
+  function zakleniOkno() { rama.classList.add('fb-zaklenjen'); zakleni.hidden = true; }
+  function odkleniOkno() { rama.classList.remove('fb-zaklenjen'); zakleni.hidden = false; okno.focus(); }
+  function uporabi() { if (zaklepaj.matches) zakleniOkno(); else { rama.classList.remove('fb-zaklenjen'); zakleni.hidden = true; } }
+  uporabi();
+  if (zaklepaj.addEventListener) zaklepaj.addEventListener('change', uporabi);
+  odklep.addEventListener('click', odkleniOkno);
+  zakleni.addEventListener('click', function () { zakleniOkno(); odklep.focus(); });
+  document.addEventListener('touchstart', function (d) {
+    if (zaklepaj.matches && !rama.classList.contains('fb-zaklenjen') && !rama.contains(d.target) && d.target !== zakleni) zakleniOkno();
+  }, { passive: true });
+})();
