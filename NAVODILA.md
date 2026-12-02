@@ -31,13 +31,13 @@ Velikost fotografij ni pomembna – stran sama naredi manjše različice. Pripor
 
 Pages CMS → **Sponzorji** oziroma **Kje nas najdete**. Razdelek »Kje nas najdete« (gumbi do Facebooka, Instagrama in YouTuba ter okno z Facebook objavami) vklopite ali izklopite s stikalom »Pokaži okno z objavami s Facebooka«. Seznam sponzorjev se pokaže šele, ko ni prazen.
 
-## Fotografiji ob »O nas« in »Kje nas najdete«
+## Prosojni fotografiji v ozadju (»O nas« in »Kje nas najdete«)
 
-Pages CMS → **Splošno** (fotografija ob O nas) in **Kje nas najdete** (fotografija levo od Facebook okna). Zamenjajte sliko in napišite opis (kaj je na sliki). Če polje s sliko izpraznite, se fotografija ne pokaže.
+Pages CMS → **Splošno** (ozadje pri O nas) in **Kje nas najdete** (ozadje pri tem razdelku). Fotografija je zelo svetla in črno-bela, razblini se proti besedilu, zato opisa ni treba pisati. Če polje s sliko izpraznite, razdelek ostane brez nje. Najbolje deluje široka fotografija godbe.
 
 ## Zemljevid
 
-Oznaka na zemljevidu stoji na vhodu. Premaknete jo v Pages CMS → **Splošno** (zemljepisna širina in dolžina). Koordinate dobite na openstreetmap.org: desni klik na točko, »Pokaži naslov«. Gumb »Odpri v Google Zemljevidih« uporablja povezavo iz polja »Povezava do Google Zemljevidov«.
+Oznaka na zemljevidu stoji na vhodu. Premaknete jo v Pages CMS → **Splošno** (zemljepisna širina in dolžina). Koordinate dobite na openstreetmap.org: desni klik na točko, »Pokaži naslov«. Gumb »Odpri v Google Zemljevidih« odpre isto točko, razen če v polju »Povezava do Google Zemljevidov« vpišete svojo povezavo (npr. do Googlove kartice društva).
 
 ## Naslovna fotografija, kontakt, telefon
 

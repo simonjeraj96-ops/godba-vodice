@@ -142,7 +142,7 @@ async function zgradi() {
 
   const naslovna = await slika(stran.naslovna_slika, [900, 1600, 2400]);
   const logo = await slika('slike/logo.png', [320]);
-  const oNasSlika = stran.o_nas_slika ? await slika(stran.o_nas_slika, [480, 800]) : null;
+  const oNasSlika = stran.o_nas_slika ? await slika(stran.o_nas_slika, [900]) : null;
 
   // slika za deljenje na Facebooku (1200 × 630, JPG)
   let ogSlika = '';
@@ -216,15 +216,14 @@ async function zgradi() {
       const s = await slika(o.slika, [480]);
       if (s) kos.push(`<a href="${e(o.povezava || stran.facebook)}" target="_blank" rel="noopener">${img(s, o.opis || 'Objava Godbe Vodice', '', ' loading="lazy"')}</a>`);
     }
-    const dSlika = druzbena.slika ? await slika(druzbena.slika, [640, 1000]) : null;
+    const dSlika = druzbena.slika ? await slika(druzbena.slika, [900]) : null;
     const fbUrl = fbVtic ? `https://www.facebook.com/plugins/page.php?href=${encodeURIComponent(stran.facebook)}&tabs=timeline&width=500&height=800&small_header=true&adapt_container_width=true&hide_cover=false&show_facepile=false` : '';
     htmlObjave = `
-<section id="druzbena" class="razdelek %%B%%">
+<section id="druzbena" class="razdelek %%B%%${dSlika ? ' s-podlago podlaga-levo' : ''}"${dSlika ? ` style="--podlaga: url('${dSlika.src}')"` : ''}>
   <div class="container druzbena">
     <div class="druzbena-glava">
       ${h2('Kje nas najdete')}
       <div class="omrezja-gumbi">${omrezja.map(([n, u, i], k) => `<a class="gumb${k === 0 ? '' : ' gumb-obroba'}" href="${e(u)}" target="_blank" rel="noopener">${ikona(i)}${n}</a>`).join('')}</div>
-      ${dSlika ? `<figure class="druzbena-slika">${img(dSlika, druzbena.slika_opis || 'Godba Vodice', '(min-width: 960px) 40vw, 100vw', ' loading="lazy"')}</figure>` : ''}
     </div>
     <div class="druzbena-telo">
       ${fbVtic ? `<iframe class="fb-okno" src="${e(fbUrl)}" title="Objave Godbe Vodice na Facebooku" width="500" height="800" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>` : ''}
@@ -351,14 +350,13 @@ ${TESTNA ? '' : `<link rel="canonical" href="${e(osnova)}">
   <div class="vrh-slika">${img(naslovna, stran.naslovna_opis, '(min-width: 960px) 75vw, 100vw', ' fetchpriority="high"')}</div>
 </section>
 ${htmlAktualno}
-<section id="o-nas" class="razdelek %%B%%">
-  <div class="container o-nas${oNasSlika ? ' o-nas-s-sliko' : ''}">
+<section id="o-nas" class="razdelek %%B%%${oNasSlika ? ' s-podlago podlaga-desno' : ''}"${oNasSlika ? ` style="--podlaga: url('${oNasSlika.src}')"` : ''}>
+  <div class="container o-nas">
     ${h2('O nas')}
     <div class="o-nas-besedilo">
       ${odstavki(stran.o_nas)}
       ${stran.o_nas_vec ? `<details class="vec"><summary>Preberi več</summary><div class="vec-besedilo">${odstavki(stran.o_nas_vec)}</div></details>` : ''}
     </div>
-    ${oNasSlika ? `<figure class="o-nas-slika">${img(oNasSlika, stran.o_nas_slika_opis || 'Godba Vodice', '(min-width: 960px) 30vw, 100vw', ' loading="lazy"')}</figure>` : ''}
   </div>
 </section>
 ${htmlGalerija}${htmlObjave}${htmlSola}${htmlSponzorji}

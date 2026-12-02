@@ -76,12 +76,18 @@ ul { margin: 0; padding: 0; list-style: none; }
 .razdelek-temen { scroll-margin-top: calc(var(--space-3xl) * -0.55); }
 .kontakt { scroll-margin-top: calc(var(--section-gap-s) * -0.4); }
 
+/* zelo prosojna fotografija v ozadju razdelka: okras (CSS ozadje, brez besedila), ki se razblini proti besedilu */
+.s-podlago { position: relative; isolation: isolate; }
+.s-podlago::before { content: ""; position: absolute; top: 0; bottom: 0; z-index: -1; width: min(62%, 960px); background: var(--podlaga) center / cover no-repeat; opacity: .14; filter: grayscale(1); pointer-events: none; }
+.podlaga-desno::before { right: 0; -webkit-mask-image: linear-gradient(to right, transparent 0, transparent 15%, var(--maska) 75%); mask-image: linear-gradient(to right, transparent 0, transparent 15%, var(--maska) 75%); }
+.podlaga-levo::before { left: 0; top: auto; height: min(100%, 680px);
+  -webkit-mask-image: linear-gradient(to left, transparent 0, transparent 15%, var(--maska) 75%), linear-gradient(to top, var(--maska) 50%, transparent 100%);
+  mask-image: linear-gradient(to left, transparent 0, transparent 15%, var(--maska) 75%), linear-gradient(to top, var(--maska) 50%, transparent 100%);
+  -webkit-mask-composite: source-in; mask-composite: intersect; }
+
 /* O nas: naslov levo, besedilo na devetih stolpcih */
 .o-nas { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); gap: var(--space-xl) var(--gap-columns); align-items: start; }
 .o-nas h2 { margin-bottom: 0; }
-.o-nas-s-sliko { grid-template-columns: minmax(0, 3fr) minmax(0, 5fr) minmax(0, 4fr); }
-.o-nas-slika { margin: 0; position: sticky; top: calc(var(--nav-h) + var(--space-lg)); align-self: start; }
-.o-nas-slika img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--radius-card); }
 .o-nas-besedilo p { max-width: 65ch; font-size: var(--text-lg); line-height: 1.65; }
 .o-nas-besedilo p + p { margin-top: var(--space-md); }
 .vec { margin-top: var(--space-xl); }
@@ -119,15 +125,12 @@ ul { margin: 0; padding: 0; list-style: none; }
 .aktualno-besedilo .gumbi { margin-top: var(--space-xl); }
 
 /* kje nas najdete */
-.druzbena { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-xl) var(--space-2xl); align-items: stretch; }
-.druzbena-glava { display: flex; flex-direction: column; }
+.druzbena { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-xl) var(--space-2xl); align-items: start; }
 .druzbena h2 { margin-bottom: var(--space-lg); }
 .omrezja-gumbi { display: flex; flex-direction: column; gap: var(--space-sm); align-items: flex-start; }
 .omrezja-gumbi .gumb { gap: var(--space-xs); min-width: 13rem; justify-content: flex-start; }
 .ikona { flex: none; }
-.druzbena-telo { display: grid; gap: var(--space-xl); align-content: start; }
-.druzbena-slika { position: relative; flex: 1; min-height: 16rem; margin: var(--space-xl) 0 0; overflow: hidden; border-radius: var(--radius-card); }
-.druzbena-slika img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.druzbena-telo { display: grid; gap: var(--space-xl); }
 .fb-okno { display: block; width: 100%; max-width: 500px; height: 800px; border: 0; border-radius: var(--radius-card); background: var(--color-paper-2); }
 
 /* objave in sponzorji */
@@ -194,9 +197,7 @@ ul { margin: 0; padding: 0; list-style: none; }
   .o-nas h2 { margin-bottom: 0; }
   .galerija { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 9rem; }
   .plakat { max-width: 24rem; }
-  .o-nas-slika { position: static; }
-  .o-nas-slika img { aspect-ratio: 3 / 2; }
-  .druzbena-slika { flex: none; min-height: 0; aspect-ratio: 3 / 2; }
+  .s-podlago::before { top: auto; width: 100%; height: 60%; opacity: .12; -webkit-mask-image: linear-gradient(to bottom, transparent 0, var(--maska) 70%); mask-image: linear-gradient(to bottom, transparent 0, var(--maska) 70%); }
 }
 @media (max-width: 40rem) {
   html { scroll-padding-top: 0; }

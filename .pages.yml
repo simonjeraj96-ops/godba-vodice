@@ -55,8 +55,7 @@ content:
     format: json
     fields:
       - { name: prikazi_facebook, label: Pokaži okno z objavami s Facebooka, type: boolean }
-      - { name: slika, label: Fotografija levo od Facebook okna (prazno = brez), type: image }
-      - { name: slika_opis, label: Opis fotografije (kaj je na sliki), type: string }
+      - { name: slika, label: Kje nas najdete – zelo prosojna fotografija v ozadju (prazno = brez), type: image }
       - name: objave
         label: Dodatne slike z objav (neobvezno) (če je prazno, se razdelek ne pokaže)
         type: object
@@ -91,8 +90,7 @@ content:
       - { name: naslovna_opis, label: Opis velike fotografije, type: string }
       - { name: o_nas, label: O nas – kratki del (prazna vrstica = nov odstavek), type: text }
       - { name: o_nas_vec, label: O nas – podaljšek za »Preberi več«, type: text }
-      - { name: o_nas_slika, label: O nas – fotografija ob besedilu (prazno = brez), type: image }
-      - { name: o_nas_slika_opis, label: O nas – opis fotografije (kaj je na sliki), type: string }
+      - { name: o_nas_slika, label: O nas – zelo prosojna fotografija v ozadju (prazno = brez), type: image }
       - { name: naslov, label: Naslov, type: string }
       - { name: telefon, label: Telefon, type: string }
       - { name: eposta, label: E-pošta, type: string }
@@ -101,6 +99,6 @@ content:
       - { name: youtube, label: YouTube (povezava; prazno = ne pokaži), type: string }
       - { name: zemljevid_lat, label: Zemljevid – zemljepisna širina oznake (vhod), type: number }
       - { name: zemljevid_lon, label: Zemljevid – zemljepisna dolžina oznake (vhod), type: number }
-      - { name: zemljevid_povezava, label: Povezava do Google Zemljevidov (gumb Odpri v Google Zemljevidih; prazno = poišče po koordinatah), type: string }
+      - { name: zemljevid_povezava, label: Povezava do Google Zemljevidov (prazno = gumb odpre oznako na koordinatah vhoda; vpišete lahko tudi povezavo do Googlove kartice), type: string }
       - { name: opis_za_deljenje, label: Opis ob deljenju na Facebooku, type: text }
       - { name: spletni_naslov, label: Spletni naslov strani, type: string }
