@@ -49,13 +49,14 @@ content:
           - { name: opis, label: Kratek opis (kaj je na sliki), type: string }
 
   - name: druzbena
-    label: Kje nas najdete (Facebook okno in objave)
+    label: Sledite nam (Facebook okno in objave)
     type: file
     path: vsebina/druzbena.json
     format: json
     fields:
+      - { name: naslov, label: Naslov razdelka (pokaže se tudi v meniju zgoraj; prazno = Sledite nam), type: string }
       - { name: prikazi_facebook, label: Pokaži okno z objavami s Facebooka, type: boolean }
-      - { name: slika, label: Kje nas najdete – zelo prosojna fotografija v ozadju (prazno = brez), type: image }
+      - { name: slika, label: Sledite nam – zelo prosojna fotografija v ozadju (prazno = brez), type: image }
       - name: objave
         label: Dodatne slike z objav (neobvezno) (če je prazno, se razdelek ne pokaže)
         type: object

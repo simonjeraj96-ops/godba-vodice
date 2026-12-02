@@ -124,6 +124,7 @@ async function zgradi() {
   const galerija = (await beri('galerija.json')).slike || [];
   const druzbena = await beri('druzbena.json');
   const objave = druzbena.objave || [];
+  const naslovDruzbena = (druzbena.naslov || '').trim() || 'Sledite nam';   // naslov razdelka in povezava v meniju
   const sponzorji = (await beri('sponzorji.json')).sponzorji || [];
 
   const pokaziAktualno = aktualno.prikazi === true;
@@ -228,11 +229,11 @@ async function zgradi() {
 <section id="druzbena" class="razdelek %%B%%${dSlika ? ' s-podlago podlaga-levo' : ''}"${dSlika ? ` style="--podlaga: url('${dSlika.src}')"` : ''}>
   <div class="container druzbena">
     <div class="druzbena-glava">
-      ${h2('Kje nas najdete')}
+      ${h2(naslovDruzbena)}
       <div class="omrezja-gumbi">${omrezja.map(([n, u, i], k) => `<a class="gumb${k === 0 ? '' : ' gumb-obroba'}" href="${e(u)}" target="_blank" rel="noopener">${ikona(i)}${n}</a>`).join('')}</div>
     </div>
     <div class="druzbena-telo">
-      ${fbVtic ? `<iframe class="fb-okno" src="${e(fbUrl)}" title="Objave Godbe Vodice na Facebooku" width="500" height="800" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>` : ''}
+      ${fbVtic ? `<div class="fb-rama"><iframe class="fb-okno" src="${e(fbUrl)}" title="Objave Godbe Vodice na Facebooku" width="500" height="800" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>` : ''}
       ${kos.length ? `<div class="objave">${kos.join('')}</div>` : ''}
     </div>
   </div>
@@ -288,7 +289,7 @@ async function zgradi() {
     pokaziAktualno && ['#aktualno', 'Aktualno'],
     ['#o-nas', 'O nas'],
     galerija.length && ['#galerija', 'Galerija'],
-    htmlObjave && ['#druzbena', 'Kje nas najdete'],
+    htmlObjave && ['#druzbena', naslovDruzbena],
     pokaziSolo && ['#sola', 'Glasbena šola'],
     ['#kontakt', 'Kontakt'],
   ].filter(Boolean);

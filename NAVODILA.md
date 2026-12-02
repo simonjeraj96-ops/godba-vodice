@@ -29,11 +29,11 @@ Velikost fotografij ni pomembna – stran sama naredi manjše različice. Pripor
 
 ## Sponzorji in objave z družbenih omrežij
 
-Pages CMS → **Sponzorji** oziroma **Kje nas najdete**. Razdelek »Kje nas najdete« (gumbi do Facebooka, Instagrama in YouTuba ter okno z Facebook objavami) vklopite ali izklopite s stikalom »Pokaži okno z objavami s Facebooka«. Seznam sponzorjev se pokaže šele, ko ni prazen.
+Pages CMS → **Sponzorji** oziroma **Sledite nam**. Razdelek »Sledite nam« (gumbi do Facebooka, Instagrama in YouTuba ter okno z Facebook objavami) vklopite ali izklopite s stikalom »Pokaži okno z objavami s Facebooka«. Naslov razdelka (ki je tudi povezava v meniju zgoraj) spremenite v polju »Naslov razdelka« (prazno = »Sledite nam«). Seznam sponzorjev se pokaže šele, ko ni prazen.
 
-## Prosojni fotografiji v ozadju (»O nas« in »Kje nas najdete«)
+## Prosojni fotografiji v ozadju (»O nas« in »Sledite nam«)
 
-Pages CMS → **Splošno** (ozadje pri O nas) in **Kje nas najdete** (ozadje pri tem razdelku). Fotografija je zelo svetla in črno-bela, razblini se proti besedilu, zato opisa ni treba pisati. Če polje s sliko izpraznite, razdelek ostane brez nje. Najbolje deluje široka fotografija godbe.
+Pages CMS → **Splošno** (ozadje pri O nas) in **Sledite nam** (ozadje pri tem razdelku). Fotografija je zelo svetla in črno-bela, razblini se proti besedilu, zato opisa ni treba pisati. Če polje s sliko izpraznite, razdelek ostane brez nje. Najbolje deluje široka fotografija godbe.
 
 ## Zemljevid
 
