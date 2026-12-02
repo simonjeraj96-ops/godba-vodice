@@ -67,18 +67,21 @@ content:
           - { name: opis, label: Kratek opis, type: string }
 
   - name: sponzorji
-    label: Sponzorji
+    label: Sponzorji in podporniki
     type: file
     path: vsebina/sponzorji.json
     format: json
     fields:
+      - { name: prikazi, label: Prikaži razdelek (potrebna je vsaj ena vrstica sponzorja spodaj), type: boolean }
+      - { name: naslov, label: Naslov razdelka, type: string }
+      - { name: uvod, label: Uvodni stavek pod naslovom (prazno = brez), type: string }
       - name: sponzorji
-        label: Sponzorji (če je prazno, se razdelek ne pokaže)
+        label: Sponzorji
         type: object
         list: true
         fields:
-          - { name: ime, label: Ime, type: string }
-          - { name: logo, label: Logotip, type: image }
+          - { name: ime, label: Ime (prebere ga bralnik zaslona, če je logotip slika), type: string }
+          - { name: logo, label: Logotip (prazno = pokaže se samo ime), type: image }
           - { name: povezava, label: Spletna stran (neobvezno), type: string }
 
   - name: stran

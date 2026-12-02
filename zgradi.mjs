@@ -58,6 +58,7 @@ const zunanja = (url) => /^https?:/.test(url) ? ' target="_blank" rel="noopener"
 // Iz izvorne slike naredi WebP različice podanih širin. Vrne {src, srcset, sirina, visina, velika}.
 const narejene = new Map();
 async function slika(izvor, sirine) {
+  if (!izvor || !String(izvor).trim()) return null;   // polje s sliko je prazno
   izvor = pot(izvor);
   const kljuc = izvor + sirine.join(',');
   if (narejene.has(kljuc)) return narejene.get(kljuc);
@@ -72,7 +73,8 @@ async function slika(izvor, sirine) {
     await fs.copyFile(polna, cilj);
     rezultat = { src: izvor, srcset: '', sirina: '', visina: '', velika: izvor };
   } else {
-    const meta = await sharp(polna).metadata();
+    let meta;
+    try { meta = await sharp(polna).metadata(); } catch { console.warn(`Slike ni mogoče prebrati (podprte so JPG, PNG, WebP, GIF, SVG): ${izvor}`); return null; }
     const casSpremembe = (await fs.stat(polna)).mtimeMs | 0;
     const izhodi = [];
     for (const w of sirine) {
@@ -107,7 +109,11 @@ function img(s, alt, sizes, dodatno = '') {
   return `<img src="${s.src}"${srcset}${mere} alt="${e(alt)}"${dodatno}>`;
 }
 
+// vpisana povezava brez začetka (www.firma.si) dobi https://, da ne vodi na neobstoječo stran
+const celaPovezava = (u) => { u = String(u || '').trim(); return !u || /^([a-z][a-z0-9+.-]*:|\/|#)/i.test(u) ? u : `https://${u}`; };
+
 function gumb(besedilo, povezava, razred = 'gumb') {
+  povezava = celaPovezava(povezava);
   if (!besedilo || !povezava) return '';
   return `<a class="${razred}" href="${e(povezava)}"${zunanja(povezava)}>${e(besedilo)}</a>`;
 }
@@ -125,10 +131,13 @@ async function zgradi() {
   const druzbena = await beri('druzbena.json');
   const objave = druzbena.objave || [];
   const naslovDruzbena = (druzbena.naslov || '').trim() || 'Sledite nam';   // naslov razdelka in povezava v meniju
-  const sponzorji = (await beri('sponzorji.json')).sponzorji || [];
+  const sponzorjiVsebina = await beri('sponzorji.json');
+  const sponzorji = sponzorjiVsebina.sponzorji || [];
 
   const pokaziAktualno = aktualno.prikazi === true;
   const pokaziSolo = sola.prikazi === true;
+  const pokaziSponzorje = sponzorjiVsebina.prikazi === true;
+  if (pokaziSponzorje && !sponzorji.length) console.warn('Opozorilo: razdelek Sponzorji je vklopljen, vendar seznam sponzorjev je prazen, zato se ne pokaže.');
 
   // statične datoteke
   await fs.copyFile(path.join(KOREN, 'oblika', 'stran.js'), path.join(IZHOD, 'stran.js'));
@@ -262,18 +271,19 @@ async function zgradi() {
 
   // --- Sponzorji ---
   let htmlSponzorji = '';
-  if (sponzorji.length) {
+  if (pokaziSponzorje && sponzorji.length) {
     const kos = [];
     for (const sp of sponzorji) {
       const s = await slika(sp.logo, [360]);
       const logoHtml = s ? img(s, sp.ime, '', ' loading="lazy"') : `<span>${e(sp.ime)}</span>`;
-      kos.push(sp.povezava ? `<a href="${e(sp.povezava)}" target="_blank" rel="noopener">${logoHtml}</a>` : `<div>${logoHtml}</div>`);
+      const povezava = celaPovezava(sp.povezava);
+      kos.push(povezava ? `<a href="${e(povezava)}" target="_blank" rel="noopener">${logoHtml}</a>` : `<div>${logoHtml}</div>`);
     }
     htmlSponzorji = `
 <section id="sponzorji" class="razdelek %%B%%">
   <div class="container">
-    ${h2('Sponzorji in podporniki')}
-    <p>Za podporo pri delovanju godbe se iskreno zahvaljujemo:</p>
+    ${h2(sponzorjiVsebina.naslov || 'Sponzorji in podporniki')}
+    ${sponzorjiVsebina.uvod ? `<p>${e(sponzorjiVsebina.uvod)}</p>` : ''}
     <div class="sponzorji">${kos.join('')}</div>
   </div>
 </section>`;
@@ -291,6 +301,7 @@ async function zgradi() {
     galerija.length && ['#galerija', 'Galerija'],
     htmlObjave && ['#druzbena', naslovDruzbena],
     pokaziSolo && ['#sola', 'Glasbena šola'],
+    htmlSponzorji && ['#sponzorji', 'Sponzorji'],
     ['#kontakt', 'Kontakt'],
   ].filter(Boolean);
   const ikoneGlava = [...omrezja.map(([n, u, i]) => [n, u, i, true]), ...(stran.eposta ? [['E-pošta', `mailto:${stran.eposta}`, 'eposta', false]] : [])]

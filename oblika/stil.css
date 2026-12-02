@@ -208,6 +208,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 @media (min-width: 40.0625rem) and (max-width: 55.9375rem) { .glava-ikone { display: none; } }
 @media (min-width: 40.0625rem) and (max-width: 67.9375rem) { .glava-n5 .glava-ikone { display: none; } }
 @media (min-width: 40.0625rem) and (max-width: 79.9375rem) { .glava-n6 .glava-ikone { display: none; } }
+@media (min-width: 40.0625rem) and (max-width: 67.9375rem) { .glava-n5 nav, .glava-n6 nav { gap: 0 var(--space-md); } .glava-n5 nav a, .glava-n6 nav a { font-size: var(--text-md); } }   /* več povezav: manjša pisava, da ostanejo v eni vrstici */
 @media (max-width: 60rem) {
   .vrh { display: block; min-height: 0; }
   .vrh-notranjost { padding-block: var(--space-2xl) var(--space-xl); }
@@ -240,6 +241,7 @@ ul { margin: 0; padding: 0; list-style: none; }
   .glava-ikone a { width: 40px; height: 40px; }
   .glava nav { order: 3; flex-basis: 100%; margin-left: 0; justify-content: space-between; gap: 0 var(--space-xs); border-top: var(--rule-hair) solid var(--color-night-2); }
   .glava nav a { font-size: var(--text-md); }
+  .glava-n5 nav a, .glava-n6 nav a { font-size: var(--text-sm); }   /* pet ali več povezav: manjša pisava, da ostanejo v eni vrstici */
   .vrh h1 { font-size: clamp(4rem, 24vw, 7rem); }
   .druzbena { --fb-merilo: 1.2; --fb-visina: 560px; }
   .fb-rama { height: calc(var(--fb-visina) * var(--fb-merilo)); }

@@ -3,6 +3,7 @@
 #   2. jo objavi na GitHub Pages (testni ogled),
 #   3. jo naloži na Neoserv prek FTP – samo če je nastavljena spremenljivka FTP_MAPA
 #      (Settings → Secrets and variables → Actions). Brez nje se na Neoserv ne naloži nič.
+#      Spremenljivka FTP_TESTNA=1 naloži testno različico (noindex, skrita pred Googlom); za pravo stran jo izbrišite.
 name: Zgradi in objavi
 
 on:
@@ -58,6 +59,8 @@ jobs:
           cache: npm
       - run: npm ci
       - run: node zgradi.mjs
+        env:
+          TESTNA: ${{ vars.FTP_TESTNA }}   # 1 = testna različica, prazno = prava stran
       - name: Naloži na Neoserv (FTP)
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
