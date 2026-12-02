@@ -106,7 +106,7 @@
   });
 })();
 
-// Okno s Facebooka: širina okna se prilagodi zaslonu (Facebook jo mora poznati vnaprej), na telefonu in tablici pa je okno
+// Okno s Facebooka: širina okna se prilagodi zaslonu (Facebook jo mora poznati vnaprej), pri širini pod 960 px pa je okno
 // zaklenjeno, da drsenje strani gre mimo njega. Dotik ga odklene, klik ali dotik kjer koli zunaj okna ga spet zaklene.
 (function () {
   var rama = document.querySelector('.fb-rama');
@@ -132,7 +132,7 @@
   odklep.innerHTML = '<span>Dotakni se za listanje objav</span>';
   rama.appendChild(odklep);
 
-  var zaklepaj = window.matchMedia('(max-width: 60rem), (hover: none)');
+  var zaklepaj = window.matchMedia('(max-width: 59.9375rem)');   // manj kot 960 px
   function zakleniOkno() { rama.classList.add('fb-zaklenjen'); }
   function odkleniOkno() { rama.classList.remove('fb-zaklenjen'); okno.focus(); }
   function uporabi() { if (zaklepaj.matches) zakleniOkno(); else rama.classList.remove('fb-zaklenjen'); }

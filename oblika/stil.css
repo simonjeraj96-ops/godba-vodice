@@ -212,7 +212,12 @@ ul { margin: 0; padding: 0; list-style: none; }
   .vrh { display: block; min-height: 0; }
   .vrh-notranjost { padding-block: var(--space-2xl) var(--space-xl); }
   .vrh-besedilo { max-width: none; }
-  .vrh h1 { font-size: clamp(4rem, 17vw, 8rem); }
+  .vrh h1 { font-size: clamp(4rem, 17vw, 8rem); text-align: center; }
+  .vrh-besedilo { align-items: center; }
+  .razdelek h2, .kontakt h2 { font-size: clamp(2.25rem, 10vw, 3rem); text-align: center; }
+  .razdelek h2 { margin-inline: auto; }
+  .kontakt-glava { justify-content: center; }
+  .fb-rama { margin-inline: auto; }
   .vrh-slika { position: static; aspect-ratio: 3 / 2; -webkit-mask-image: none; mask-image: none; }
   .o-nas, .aktualno, .kontakt-mreza, .druzbena { grid-template-columns: minmax(0, 1fr); }
   .kontakt-mreza { grid-template-rows: auto; grid-template-areas: "glava" "podatki" "zemljevid"; flex: none; }
@@ -235,10 +240,7 @@ ul { margin: 0; padding: 0; list-style: none; }
   .glava-ikone a { width: 40px; height: 40px; }
   .glava nav { order: 3; flex-basis: 100%; margin-left: 0; justify-content: space-between; gap: 0 var(--space-xs); border-top: var(--rule-hair) solid var(--color-night-2); }
   .glava nav a { font-size: var(--text-md); }
-  .vrh h1 { font-size: clamp(4rem, 24vw, 7rem); text-align: center; }
-  .vrh-besedilo { align-items: center; }
-  .razdelek h2, .kontakt h2 { font-size: clamp(2.25rem, 10vw, 3rem); text-align: center; margin-inline: auto; }
-  .kontakt-glava { justify-content: center; }
+  .vrh h1 { font-size: clamp(4rem, 24vw, 7rem); }
   .druzbena { --fb-merilo: 1.2; --fb-visina: 560px; }
   .fb-rama { height: calc(var(--fb-visina) * var(--fb-merilo)); }
   .fb-okno { width: calc(100% / var(--fb-merilo)); transform: scale(var(--fb-merilo)); transform-origin: 0 0; }
