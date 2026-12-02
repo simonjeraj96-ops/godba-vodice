@@ -44,13 +44,22 @@
   vec.addEventListener('toggle', function () { povzetek.textContent = vec.open ? 'Skrij' : odprto; });
 })();
 
-// Višina menija: če se povezave zlomijo v dve vrstici, se skok na razdelek še vedno ujame pod meni
+// Višina menija: --nav-h je višina dela, ki ostane viden na vrhu (skok na razdelek se ujame pod meni).
+// Na telefonu vrstica z logotipom odrsi z zaslona, ostane lepljiva samo vrstica z naslovi (--glava-vrh je višina odrinjenega dela).
 (function () {
   var glava = document.querySelector('.glava');
-  if (!glava || !window.ResizeObserver) return;
-  new ResizeObserver(function () {
-    document.documentElement.style.setProperty('--nav-h', glava.offsetHeight + 'px');
-  }).observe(glava);
+  var meni = glava && glava.querySelector('nav');
+  if (!meni || !window.ResizeObserver) return;
+  var telefon = window.matchMedia('(max-width: 40rem)');
+  function izmeri() {
+    var vrh = telefon.matches ? glava.offsetHeight - meni.offsetHeight : 0;
+    var koren = document.documentElement.style;
+    koren.setProperty('--glava-vrh', vrh + 'px');
+    koren.setProperty('--nav-h', (glava.offsetHeight - vrh) + 'px');
+  }
+  new ResizeObserver(izmeri).observe(glava);
+  if (telefon.addEventListener) telefon.addEventListener('change', izmeri);
+  izmeri();
 })();
 
 // Mehko drsenje: klik na povezavo do razdelka (meni, gumbi) zapelje na razdelek v pol sekunde, ne skoči.
