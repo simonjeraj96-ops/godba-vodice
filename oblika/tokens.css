@@ -14,7 +14,7 @@
   --color-rule: oklch(84% 0.02 255);
   --color-accent: oklch(87% 0.17 100); --color-accent-ink: oklch(24% 0.055 264); --color-focus: oklch(40% 0.14 264);
   --color-night: oklch(24% 0.055 264); --color-night-2: oklch(30% 0.06 264); --color-on-night: oklch(96% 0.01 250); --color-on-night-2: oklch(82% 0.02 255);
-  --nav-h: 80px;
+  --nav-h: 80px; --nav-min: 80px;
   --color-band: oklch(86% 0.075 92);
   --font-display: "Barlow Condensed", "Arial Narrow", sans-serif; --font-body: "Barlow", "Helvetica Neue", Arial, sans-serif; --font-outlier: var(--font-body);
   --radius-card: 4px; --radius-pill: 999px; --rule-hair: 1px; --shadow-card: none;

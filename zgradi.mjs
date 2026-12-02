@@ -151,14 +151,6 @@ async function zgradi() {
   }
 
   const h2 = (t) => `<h2>${e(t)}</h2>`;
-  const meni = [
-    pokaziAktualno && ['#aktualno', 'Aktualno'],
-    ['#o-nas', 'O nas'],
-    galerija.length && ['#galerija', 'Galerija'],
-    pokaziSolo && ['#sola', 'Glasbena šola'],
-    ['#kontakt', 'Kontakt'],
-  ].filter(Boolean);
-
   // --- Aktualno ---
   let htmlAktualno = '';
   if (pokaziAktualno) {
@@ -280,7 +272,20 @@ async function zgradi() {
 
   const tel = stran.telefon ? `+386${stran.telefon.replace(/\D/g, '').replace(/^0/, '')}` : '';
   const lat = stran.zemljevid_lat, lon = stran.zemljevid_lon;
-  const zemljevid = lat ? `https://www.openstreetmap.org/?mlat=${lat}&mlon=${lon}#map=17/${lat}/${lon}` : `https://www.openstreetmap.org/search?query=${encodeURIComponent(stran.naslov)}`;
+  // povezava »Odpri zemljevid« vodi v Google Zemljevide (kot na uradni strani); vgrajeni zemljevid je OpenStreetMap (brez Googlovih piškotkov)
+  const zemljevid = stran.zemljevid_povezava || (lat ? `https://www.google.com/maps/search/?api=1&query=${lat}%2C${lon}` : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(stran.naslov)}`);
+
+  // meni v glavi: povezave do razdelkov, ki so na strani, in ikone omrežij na desni
+  const meni = [
+    pokaziAktualno && ['#aktualno', 'Aktualno'],
+    ['#o-nas', 'O nas'],
+    galerija.length && ['#galerija', 'Galerija'],
+    htmlObjave && ['#druzbena', 'Kje nas najdete'],
+    pokaziSolo && ['#sola', 'Glasbena šola'],
+    ['#kontakt', 'Kontakt'],
+  ].filter(Boolean);
+  const ikoneGlava = [...omrezja.map(([n, u, i]) => [n, u, i, true]), ...(stran.eposta ? [['E-pošta', `mailto:${stran.eposta}`, 'eposta', false]] : [])]
+    .map(([n, u, i, zunaj]) => `<a href="${e(u)}"${zunaj ? ' target="_blank" rel="noopener"' : ''} aria-label="${n}">${ikona(i)}</a>`).join('');
   const zemljevidVgrajen = lat ? `https://www.openstreetmap.org/export/embed.html?bbox=${lon - 0.005}%2C${lat - 0.002}%2C${lon + 0.005}%2C${lat + 0.002}&layer=mapnik&marker=${lat}%2C${lon}` : '';
 
   const hrbet = `<!doctype html>
@@ -302,10 +307,11 @@ ${ogSlika ? `<meta property="og:image" content="${ogSlika}">\n<meta property="og
 </head>
 <body>
 
-<header class="glava">
+<header class="glava glava-n${Math.min(Math.max(meni.length, 4), 6)}">
   <div class="container glava-notranjost">
     <a class="glava-logo" href="#vrh">${logo ? img(logo, 'Godba Vodice 1922', '', '') : 'Godba Vodice'}</a>
     <nav aria-label="Glavni meni">${meni.map(([h, t]) => `<a href="${h}">${t}</a>`).join('')}</nav>
+    ${ikoneGlava ? `<div class="glava-ikone">${ikoneGlava}</div>` : ''}
   </div>
 </header>
 
@@ -343,7 +349,7 @@ ${htmlGalerija}${htmlObjave}${htmlSola}${htmlSponzorji}
         <a class="gumb" href="mailto:${e(stran.eposta)}">Pišite nam</a>
       </div>
       <dl class="kontakt-podatki">
-        <div><dt>${ikona('naslov')}Naslov</dt><dd>${e(stran.naslov)}<br><a class="manjse" href="${zemljevid}" target="_blank" rel="noopener">Odpri zemljevid</a></dd></div>
+        <div><dt>${ikona('naslov')}Naslov</dt><dd>${e(stran.naslov)}<br><a class="manjse" href="${e(zemljevid)}" target="_blank" rel="noopener">Odpri v Google Zemljevidih</a></dd></div>
         ${tel ? `<div><dt>${ikona('telefon')}Telefon</dt><dd><a href="tel:${tel}">${e(stran.telefon)}</a></dd></div>` : ''}
         <div><dt>${ikona('eposta')}E-pošta</dt><dd><a href="mailto:${e(stran.eposta)}">${e(stran.eposta)}</a></dd></div>
         ${omrezja.length ? `<div><dt>${ikona('facebook')}Spremljajte nas</dt><dd class="omrezja">${omrezja.map(([n, u]) => `<a href="${e(u)}" target="_blank" rel="noopener">${n}</a>`).join('')}</dd></div>` : ''}

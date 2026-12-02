@@ -3,7 +3,7 @@
  * axes: tinted-blue/condensed-caps/brass-yellow · posture: committed (the enquiry band is a full field of a softened brand straw) · contrast: pass · fold: pass · copy: verbatim · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V3 · weakest: V, the page has no earlier run to differ from; the hero and the yellow close are the choices that make it this band's own */
 /* Hallmark · waive 83 · the gallery holds the band's own concert photographs and is the record of its work · eleven pictures from its own concerts */
-/* Hallmark · dropped https://www.openstreetmap.org/search?query=Kopitarjev%20trg%201%2C%201217%20Vodice · the map link now opens the exact pin of the same address, and the map shows on click */
+/* Hallmark · dropped https://www.openstreetmap.org/search?query=Kopitarjev%20trg%201%2C%201217%20Vodice · the map link now opens the club's Google Maps listing, the same place the live site links to */
 @import url("./tokens.css");
 @import url("./base.css");
 
@@ -38,10 +38,13 @@ ul { margin: 0; padding: 0; list-style: none; }
 
 /* ---------- glava ---------- */
 .glava { position: sticky; top: 0; z-index: var(--z-sticky-nav); background: var(--color-night); color: var(--color-on-night); }
-.glava-notranjost { display: flex; align-items: center; justify-content: space-between; gap: var(--space-md) var(--space-xl); min-height: var(--nav-h); }
-.glava-logo { display: block; padding: var(--space-sm) 0; }
+.glava-notranjost { display: flex; align-items: center; justify-content: space-between; gap: var(--space-md) var(--space-xl); min-height: var(--nav-min); }
+.glava-logo { display: block; flex: none; padding: var(--space-sm) 0; }
 .glava-logo img { height: 48px; width: auto; }
-.glava nav { display: flex; flex-wrap: wrap; gap: 0 var(--space-xl); }
+.glava nav { display: flex; flex-wrap: wrap; gap: 0 var(--space-lg); margin-left: auto; }
+.glava-ikone { display: flex; gap: var(--space-2xs); }
+.glava-ikone a { display: grid; place-items: center; width: 44px; height: 44px; color: var(--color-on-night); transition: color var(--dur-short) var(--ease-out); }
+.glava-ikone a:hover { color: var(--color-accent); }
 .glava nav a {
   color: var(--color-on-night); text-decoration: none; font-weight: 600; font-size: var(--text-lg);
   padding: var(--space-sm) 0; border-bottom: 3px solid transparent; white-space: nowrap;
@@ -67,6 +70,11 @@ ul { margin: 0; padding: 0; list-style: none; }
 .razdelek-temen :focus-visible { outline-color: var(--color-accent); }
 .razdelek h2 { margin-bottom: var(--space-2xl); }
 .razdelek p { max-width: 65ch; }
+
+/* skok z menija: naslov pristane malo pod menijem, ne sredi praznega zgornjega roba (negativni odmik skrije del roba pod meni) */
+.razdelek { scroll-margin-top: calc(var(--section-gap) * -0.6); }
+.razdelek-temen { scroll-margin-top: calc(var(--section-gap-l) * -0.75); }
+.kontakt { scroll-margin-top: calc(var(--section-gap-s) * -0.4); }
 
 /* O nas: naslov levo, besedilo na devetih stolpcih */
 .o-nas { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); gap: var(--space-xl) var(--gap-columns); align-items: start; }
@@ -130,9 +138,10 @@ ul { margin: 0; padding: 0; list-style: none; }
 .sponzorji img { max-height: 100%; width: auto; object-fit: contain; }
 
 /* kontakt: rumeno polje */
-.kontakt { background: var(--color-band); color: var(--color-accent-ink); padding-top: var(--section-gap-s); padding-bottom: var(--space-lg); }
+.kontakt { display: flex; flex-direction: column; min-height: calc(100svh - var(--nav-h) + 1px + var(--section-gap-s) * 0.4); background: var(--color-band); color: var(--color-accent-ink); padding-top: var(--section-gap-s); padding-bottom: var(--space-lg); }
+.kontakt > .container { flex: 1; display: flex; flex-direction: column; }
 .kontakt a { color: var(--color-accent-ink); }
-.kontakt-mreza { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); grid-template-rows: auto 1fr; grid-template-areas: "glava podatki" "zemljevid podatki"; gap: var(--space-xl) var(--space-2xl); align-items: start; }
+.kontakt-mreza { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); grid-template-rows: auto 1fr; grid-template-areas: "glava podatki" "zemljevid podatki"; gap: var(--space-xl) var(--space-2xl); align-items: start; flex: 1; margin-bottom: var(--space-3xl); }
 .kontakt-glava { grid-area: glava; display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-md) var(--space-lg); }
 .kontakt-podatki { grid-area: podatki; }
 .kontakt-zemljevid { grid-area: zemljevid; align-self: stretch; min-height: 20rem; border: 2px solid var(--color-accent-ink); border-radius: var(--radius-card); overflow: hidden; }
@@ -147,7 +156,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 .kontakt-podatki dd a { display: inline-block; padding: var(--space-xs) 0; text-decoration-thickness: 2px; }
 .kontakt-podatki .manjse { display: inline-block; margin-top: var(--space-xs); padding: var(--space-sm) 0; font-family: var(--font-body); font-weight: 600; font-size: var(--text-md); }
 .omrezja { display: flex; flex-wrap: wrap; gap: 0 var(--space-lg); }
-.noga { margin-top: var(--space-3xl); padding-top: var(--space-lg); border-top: var(--rule-hair) solid var(--color-accent-ink); font-size: var(--text-sm); }
+.noga { margin-top: auto; padding-top: var(--space-lg); border-top: var(--rule-hair) solid var(--color-accent-ink); font-size: var(--text-sm); }
 
 /* povečava slik */
 .povecava { border: 0; padding: 0; background: transparent; max-width: 100%; max-height: 100%; width: 100%; height: 100%; color: var(--color-on-night); }
@@ -164,6 +173,9 @@ ul { margin: 0; padding: 0; list-style: none; }
 .povecava-naprej { right: var(--space-sm); top: 50%; transform: translateY(-50%); }
 
 /* ---------- ožje strani ---------- */
+@media (min-width: 40.0625rem) and (max-width: 55.9375rem) { .glava-ikone { display: none; } }
+@media (min-width: 40.0625rem) and (max-width: 67.9375rem) { .glava-n5 .glava-ikone { display: none; } }
+@media (min-width: 40.0625rem) and (max-width: 79.9375rem) { .glava-n6 .glava-ikone { display: none; } }
 @media (max-width: 60rem) {
   .vrh { display: block; min-height: 0; }
   .vrh-notranjost { padding-block: var(--space-2xl) var(--space-xl); }
@@ -171,7 +183,7 @@ ul { margin: 0; padding: 0; list-style: none; }
   .vrh h1 { font-size: clamp(4rem, 17vw, 8rem); }
   .vrh-slika { position: static; aspect-ratio: 3 / 2; -webkit-mask-image: none; mask-image: none; }
   .o-nas, .aktualno, .kontakt-mreza, .druzbena { grid-template-columns: minmax(0, 1fr); }
-  .kontakt-mreza { grid-template-rows: auto; grid-template-areas: "glava" "podatki" "zemljevid"; }
+  .kontakt-mreza { grid-template-rows: auto; grid-template-areas: "glava" "podatki" "zemljevid"; flex: none; }
   .o-nas h2, .razdelek h2 { margin-bottom: var(--space-xl); }
   .galerija { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 9rem; }
   .plakat { max-width: 24rem; }
@@ -179,9 +191,12 @@ ul { margin: 0; padding: 0; list-style: none; }
 @media (max-width: 40rem) {
   html { scroll-padding-top: 0; }
   .glava { position: static; }
-  .glava-notranjost { min-height: 0; padding-block: var(--space-xs); gap: var(--space-xs) var(--space-md); }
+  .glava-notranjost { flex-wrap: wrap; min-height: 0; padding-block: var(--space-xs) 0; gap: 0 var(--space-md); }
+  .glava-logo { order: 1; }
   .glava-logo img { height: 36px; }
-  .glava nav { gap: 0 var(--space-sm); }
+  .glava-ikone { display: flex; order: 2; margin-left: auto; gap: 0; }
+  .glava-ikone a { width: 40px; height: 40px; }
+  .glava nav { order: 3; flex-basis: 100%; margin-left: 0; justify-content: space-between; gap: 0 var(--space-xs); border-top: var(--rule-hair) solid var(--color-night-2); }
   .glava nav a { font-size: var(--text-md); }
   .fb-okno { height: 36rem; }
   .kontakt-podatki dd a { padding: var(--space-sm) 0; }
@@ -194,6 +209,9 @@ ul { margin: 0; padding: 0; list-style: none; }
   .kontakt-podatki > div { grid-template-columns: minmax(0, 1fr); }
   .kontakt-podatki dd { font-size: var(--text-lg); }
 }
+@media (max-width: 24rem) {
+  .glava nav a { font-size: var(--text-sm); }
+}
 @media (prefers-reduced-motion: reduce) {
-  .gumb, .vec summary, .glava nav a, .povecava button { transition: none; }
+  .gumb, .vec summary, .glava nav a, .glava-ikone a, .povecava button { transition: none; }
 }

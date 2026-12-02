@@ -29,7 +29,7 @@ Velikost fotografij ni pomembna – stran sama naredi manjše različice. Pripor
 
 ## Sponzorji in objave z družbenih omrežij
 
-Pages CMS → **Sponzorji** oziroma **Pri nas se dogaja**. Dokler je seznam prazen, se razdelek na strani ne pokaže.
+Pages CMS → **Sponzorji** oziroma **Kje nas najdete**. Razdelek »Kje nas najdete« (gumbi do Facebooka, Instagrama in YouTuba ter okno z Facebook objavami) vklopite ali izklopite s stikalom »Pokaži okno z objavami s Facebooka«. Seznam sponzorjev se pokaže šele, ko ni prazen.
 
 ## Naslovna fotografija, kontakt, telefon
 

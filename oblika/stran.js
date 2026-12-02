@@ -44,3 +44,11 @@
   vec.addEventListener('toggle', function () { povzetek.textContent = vec.open ? 'Skrij' : odprto; });
 })();
 
+// Višina menija: če se povezave zlomijo v dve vrstici, se skok na razdelek še vedno ujame pod meni
+(function () {
+  var glava = document.querySelector('.glava');
+  if (!glava || !window.ResizeObserver) return;
+  new ResizeObserver(function () {
+    document.documentElement.style.setProperty('--nav-h', glava.offsetHeight + 'px');
+  }).observe(glava);
+})();

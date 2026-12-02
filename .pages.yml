@@ -49,7 +49,7 @@ content:
           - { name: opis, label: Kratek opis (kaj je na sliki), type: string }
 
   - name: druzbena
-    label: Pri nas se dogaja (objave)
+    label: Kje nas najdete (Facebook okno in objave)
     type: file
     path: vsebina/druzbena.json
     format: json
@@ -95,5 +95,6 @@ content:
       - { name: facebook, label: Facebook (povezava), type: string }
       - { name: instagram, label: Instagram (povezava), type: string }
       - { name: youtube, label: YouTube (povezava; prazno = ne pokaži), type: string }
+      - { name: zemljevid_povezava, label: Povezava do Google Zemljevidov (gumb Odpri v Google Zemljevidih; prazno = poišče po koordinatah), type: string }
       - { name: opis_za_deljenje, label: Opis ob deljenju na Facebooku, type: text }
       - { name: spletni_naslov, label: Spletni naslov strani, type: string }
