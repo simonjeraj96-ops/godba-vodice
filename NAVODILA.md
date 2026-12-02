@@ -31,6 +31,14 @@ Velikost fotografij ni pomembna – stran sama naredi manjše različice. Pripor
 
 Pages CMS → **Sponzorji** oziroma **Kje nas najdete**. Razdelek »Kje nas najdete« (gumbi do Facebooka, Instagrama in YouTuba ter okno z Facebook objavami) vklopite ali izklopite s stikalom »Pokaži okno z objavami s Facebooka«. Seznam sponzorjev se pokaže šele, ko ni prazen.
 
+## Fotografiji ob »O nas« in »Kje nas najdete«
+
+Pages CMS → **Splošno** (fotografija ob O nas) in **Kje nas najdete** (fotografija levo od Facebook okna). Zamenjajte sliko in napišite opis (kaj je na sliki). Če polje s sliko izpraznite, se fotografija ne pokaže.
+
+## Zemljevid
+
+Oznaka na zemljevidu stoji na vhodu. Premaknete jo v Pages CMS → **Splošno** (zemljepisna širina in dolžina). Koordinate dobite na openstreetmap.org: desni klik na točko, »Pokaži naslov«. Gumb »Odpri v Google Zemljevidih« uporablja povezavo iz polja »Povezava do Google Zemljevidov«.
+
 ## Naslovna fotografija, kontakt, telefon
 
 Pages CMS → **Splošno**.

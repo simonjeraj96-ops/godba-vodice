@@ -11,7 +11,9 @@
   "facebook": "https://www.facebook.com/GodbaVodice/",
   "instagram": "https://www.instagram.com/godbavodice/",
   "youtube": "https://www.youtube.com/results?search_query=Godba+Vodice",
-  "zemljevid_lat": 46.1870023,
-  "zemljevid_lon": 14.4913291,
-  "zemljevid_povezava": "https://www.google.si/maps/place/Godbeno+dru%C5%A1tvo+Vodice/@46.1870558,14.4890999,17z/data=!4m12!1m6!3m5!1s0x477acaf67bf61dad:0x89314a14a5a3d0e9!2sGodbeno+dru%C5%A1tvo+Vodice!8m2!3d46.1870023!4d14.4913291!3m4!1s0x477acaf67bf61dad:0x89314a14a5a3d0e9!8m2!3d46.1870023!4d14.4913291"
+  "zemljevid_lat": 46.1874,
+  "zemljevid_lon": 14.49116,
+  "zemljevid_povezava": "https://www.google.si/maps/place/Godbeno+dru%C5%A1tvo+Vodice/@46.1870558,14.4890999,17z/data=!4m12!1m6!3m5!1s0x477acaf67bf61dad:0x89314a14a5a3d0e9!2sGodbeno+dru%C5%A1tvo+Vodice!8m2!3d46.1870023!4d14.4913291!3m4!1s0x477acaf67bf61dad:0x89314a14a5a3d0e9!8m2!3d46.1870023!4d14.4913291",
+  "o_nas_slika": "slike/o-nas.jpg",
+  "o_nas_slika_opis": "Godba Vodice"
 }

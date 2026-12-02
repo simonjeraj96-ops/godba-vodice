@@ -142,6 +142,7 @@ async function zgradi() {
 
   const naslovna = await slika(stran.naslovna_slika, [900, 1600, 2400]);
   const logo = await slika('slike/logo.png', [320]);
+  const oNasSlika = stran.o_nas_slika ? await slika(stran.o_nas_slika, [480, 800]) : null;
 
   // slika za deljenje na Facebooku (1200 × 630, JPG)
   let ogSlika = '';
@@ -215,6 +216,7 @@ async function zgradi() {
       const s = await slika(o.slika, [480]);
       if (s) kos.push(`<a href="${e(o.povezava || stran.facebook)}" target="_blank" rel="noopener">${img(s, o.opis || 'Objava Godbe Vodice', '', ' loading="lazy"')}</a>`);
     }
+    const dSlika = druzbena.slika ? await slika(druzbena.slika, [640, 1000]) : null;
     const fbUrl = fbVtic ? `https://www.facebook.com/plugins/page.php?href=${encodeURIComponent(stran.facebook)}&tabs=timeline&width=500&height=800&small_header=true&adapt_container_width=true&hide_cover=false&show_facepile=false` : '';
     htmlObjave = `
 <section id="druzbena" class="razdelek %%B%%">
@@ -222,6 +224,7 @@ async function zgradi() {
     <div class="druzbena-glava">
       ${h2('Kje nas najdete')}
       <div class="omrezja-gumbi">${omrezja.map(([n, u, i], k) => `<a class="gumb${k === 0 ? '' : ' gumb-obroba'}" href="${e(u)}" target="_blank" rel="noopener">${ikona(i)}${n}</a>`).join('')}</div>
+      ${dSlika ? `<figure class="druzbena-slika">${img(dSlika, druzbena.slika_opis || 'Godba Vodice', '(min-width: 960px) 40vw, 100vw', ' loading="lazy"')}</figure>` : ''}
     </div>
     <div class="druzbena-telo">
       ${fbVtic ? `<iframe class="fb-okno" src="${e(fbUrl)}" title="Objave Godbe Vodice na Facebooku" width="500" height="800" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>` : ''}
@@ -286,7 +289,24 @@ async function zgradi() {
   ].filter(Boolean);
   const ikoneGlava = [...omrezja.map(([n, u, i]) => [n, u, i, true]), ...(stran.eposta ? [['E-pošta', `mailto:${stran.eposta}`, 'eposta', false]] : [])]
     .map(([n, u, i, zunaj]) => `<a href="${e(u)}"${zunaj ? ' target="_blank" rel="noopener"' : ''} aria-label="${n}">${ikona(i)}</a>`).join('');
-  const zemljevidVgrajen = lat ? `https://www.openstreetmap.org/export/embed.html?bbox=${lon - 0.005}%2C${lat - 0.002}%2C${lon + 0.005}%2C${lat + 0.002}&layer=mapnik&marker=${lat}%2C${lon}` : '';
+  const zemljevidVgrajen = lat ? `https://www.openstreetmap.org/export/embed.html?bbox=${(lon - 0.001).toFixed(5)}%2C${(lat - 0.0007).toFixed(5)}%2C${(lon + 0.001).toFixed(5)}%2C${(lat + 0.0007).toFixed(5)}&layer=mapnik&marker=${lat}%2C${lon}` : '';
+
+  const osnova = stran.spletni_naslov.replace(/\/$/, '') + '/';
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'MusicGroup',
+    name: 'Godba Vodice',
+    alternateName: 'Godbeno društvo Vodice',
+    description: stran.opis_za_deljenje,
+    url: osnova,
+    foundingDate: '1922',
+    ...(ogSlika ? { image: ogSlika } : {}),
+    ...(tel ? { telephone: tel } : {}),
+    ...(stran.eposta ? { email: stran.eposta } : {}),
+    address: { '@type': 'PostalAddress', streetAddress: 'Kopitarjev trg 1', postalCode: '1217', addressLocality: 'Vodice', addressCountry: 'SI' },
+    ...(lat ? { geo: { '@type': 'GeoCoordinates', latitude: lat, longitude: lon } } : {}),
+    sameAs: [stran.facebook, stran.instagram].filter(Boolean),
+  };
 
   const hrbet = `<!doctype html>
 <html lang="sl">
@@ -302,6 +322,8 @@ ${TESTNA ? '<meta name="robots" content="noindex, nofollow">\n' : ''}<title>Godb
 <meta property="og:description" content="${e(stran.opis_za_deljenje)}">
 <meta property="og:url" content="${e(stran.spletni_naslov)}">
 ${ogSlika ? `<meta property="og:image" content="${ogSlika}">\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n<meta name="twitter:card" content="summary_large_image">` : ''}
+${TESTNA ? '' : `<link rel="canonical" href="${e(osnova)}">
+`}<script type="application/ld+json">${JSON.stringify(jsonLd).replace(/</g, '\\u003c')}</script>
 <link rel="icon" href="ikona.png">
 <link rel="stylesheet" href="stil.css">
 </head>
@@ -330,12 +352,13 @@ ${ogSlika ? `<meta property="og:image" content="${ogSlika}">\n<meta property="og
 </section>
 ${htmlAktualno}
 <section id="o-nas" class="razdelek %%B%%">
-  <div class="container o-nas">
+  <div class="container o-nas${oNasSlika ? ' o-nas-s-sliko' : ''}">
     ${h2('O nas')}
     <div class="o-nas-besedilo">
       ${odstavki(stran.o_nas)}
       ${stran.o_nas_vec ? `<details class="vec"><summary>Preberi več</summary><div class="vec-besedilo">${odstavki(stran.o_nas_vec)}</div></details>` : ''}
     </div>
+    ${oNasSlika ? `<figure class="o-nas-slika">${img(oNasSlika, stran.o_nas_slika_opis || 'Godba Vodice', '(min-width: 960px) 30vw, 100vw', ' loading="lazy"')}</figure>` : ''}
   </div>
 </section>
 ${htmlGalerija}${htmlObjave}${htmlSola}${htmlSponzorji}
@@ -376,6 +399,10 @@ ${htmlGalerija}${htmlObjave}${htmlSola}${htmlSponzorji}
   await fs.writeFile(path.join(IZHOD, 'index.html'), html);
   await fs.writeFile(path.join(IZHOD, '.nojekyll'), '');
   if (TESTNA) await fs.writeFile(path.join(IZHOD, 'robots.txt'), 'User-agent: *\nDisallow: /\n');
+  else {
+    await fs.writeFile(path.join(IZHOD, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${osnova}sitemap.xml\n`);
+    await fs.writeFile(path.join(IZHOD, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url><loc>${osnova}</loc><lastmod>${new Date().toISOString().slice(0, 10)}</lastmod></url>\n</urlset>\n`);
+  }
   console.log(`Stran zgrajena v _site/ (${narejene.size} slik).`);
 }
 
