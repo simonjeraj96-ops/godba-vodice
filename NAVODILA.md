@@ -20,7 +20,7 @@ Ko shranite spremembo, se testna stran v 1 do 2 minutah sama posodobi: https://s
 
 ## 1. Stikala: Aktualno, Glasbena šola, Sponzorji
 
-Trije razdelki so že pripravljeni in stojijo pred Kontaktom. Vsak ima stikalo **Prikaži razdelek**. Ko ga vklopite, se razdelek pokaže na strani **in** se samodejno doda v zgornjo lepljivo vrstico. Ko ga izklopite, izgine tudi iz vrstice.
+Trije razdelki so že pripravljeni: Aktualno stoji takoj pod naslovno fotografijo, Glasbena šola in Sponzorji pa pred Kontaktom. Vsak ima stikalo **Prikaži razdelek**. Ko ga vklopite, se razdelek pokaže na strani **in** se samodejno doda v zgornjo lepljivo vrstico. Ko ga izklopite, izgine tudi iz vrstice.
 
 | Kaj | Pages CMS | Kdaj vklopiti |
 |---|---|---|
@@ -150,52 +150,82 @@ Pages CMS → **Aktualno (koncert)**: popravite naslov, kdaj, kje, vstopnice in 
 
 Stran se na strežnik nalaga **samodejno iz GitHuba**: vsakič, ko shranite spremembo v Pages CMS, jo GitHub zgradi, objavi na testno stran in (če ste to nastavili) naloži na Neoserv prek FTP. Nastavitev naredite enkrat.
 
+**Kako poteka prehod brez izpada**
+Nova stran se naloži v isto mapo kot WordPress (`public_html`). Nobena njena datoteka nima enakega imena kot WordPressove, zato WordPress ostane nedotaknjen in deluje naprej. Za preklop zadostuje ena vrstica v datoteki `.htaccess`: strežniku pove, naj na naslovu godba-vodice.si prikaže `index.html` (novo stran) namesto `index.php` (WordPress). Če gre kaj narobe, vrstico izbrišete in čez nekaj sekund je spet viden WordPress.
+
 **Pomembno**
 - Brez nastavitve spodaj se na Neoserv **ne naloži nič**. Na živo stran in na pošto (info@godba-vodice.si) to ne vpliva.
-- Najprej naložite na **testno poddomeno** (npr. `nova.godba-vodice.si`), šele nato na pravo domeno.
+- Najprej stran preizkusite v mapi `nova` (https://godba-vodice.si/nova/), šele nato preklopite.
+- Samodejno nalaganje izbriše le datoteke, ki jih je predhodno naložilo samo, zato WordPressovih datotek ne izbriše.
 - Poštnih nastavitev in zapisov MX ne spreminjajte.
 
-### A. FTP račun v cPanelu (Neoserv)
+### A. Varnostna kopija WordPressa (pred vsem drugim)
 1. Prijavite se v cPanel.
-2. **FTP Accounts** (FTP računi) → **Add FTP Account**.
-3. Vpišite uporabniško ime in močno geslo (uporabite generator gesel). V polju **Directory** (Imenik) vpišite mapo, v katero naj se stran naloži (za testno poddomeno njena mapa, npr. `nova.godba-vodice.si`). Omejitev prostora pustite brez omejitve.
-4. Odprite **Configure FTP Client** (nastavitve FTP odjemalca) in si zapišite **ime strežnika (FTP Server)**. Vrata so 21.
+2. **Files** (Datoteke) → **Backup** (Varnostna kopija) → **Download a Full Account Backup** (Prenesi celotno varnostno kopijo računa).
+3. Pri **Backup Destination** (Cilj) izberite **Home Directory** (Domača mapa). Vpišete lahko e-pošto za obvestilo. Kliknite **Generate Backup**.
+4. Ko je kopija narejena, je na seznamu datoteka `backup-…tar.gz`. Shranjena je v domači mapi računa, zunaj `public_html`, zato s spleta ni dostopna. Vsebuje datoteke, bazo WordPressa in pošto.
+5. Kopija zaseda prostor na strežniku. Če ga zmanjka, jo prenesite na računalnik in jo na strežniku izbrišite.
+6. Če v cPanelu vidite tudi **JetBackup**, Neoserv že sam dela redne kopije; tam lahko obnovite tudi posamezne datoteke.
 
-### B. Nastavitve v GitHubu
+### B. FTP račun v cPanelu (Neoserv)
+1. **Files** → **FTP Accounts** (FTP računi) → **Add FTP Account**.
+2. Vpišite uporabniško ime (npr. `objava`) in močno geslo (uporabite generator gesel in geslo shranite).
+3. V polju **Directory** (Imenik) izbrišite predlagano pot in vpišite samo `public_html`. Omejitev prostora (Quota): **Unlimited**.
+4. Kliknite **Create FTP Account**. Pri novem računu odprite **Configure FTP Client** (nastavitve FTP odjemalca) in si zapišite **FTP Username** (celotno, npr. `objava@godba-vodice.si`) in **FTP Server**.
+
+### C. Nastavitve v GitHubu
 Repozitorij → **Settings** → **Secrets and variables** → **Actions**.
 
 Zavihek **Secrets** → **New repository secret** (trikrat):
 
 | Ime | Vrednost |
 |---|---|
-| `FTP_STREZNIK` | ime strežnika iz cPanela (točka A.4) |
-| `FTP_UPORABNIK` | uporabniško ime FTP računa |
+| `FTP_STREZNIK` | FTP Server iz točke B.4 |
+| `FTP_UPORABNIK` | FTP Username iz točke B.4 (celotno, z `@godba-vodice.si`) |
 | `FTP_GESLO` | geslo FTP računa |
 
 Zavihek **Variables** → **New repository variable**:
 
-| Ime | Vrednost |
-|---|---|
-| `FTP_MAPA` | mapa na strežniku, mora se končati z `/`. Če je FTP račun omejen na ciljno mapo (točka A.3), vpišite `/`. Če ima račun dostop do celotnega prostora, vpišite pot do mape, npr. `/nova.godba-vodice.si/` |
-| `FTP_TESTNA` | `1` = testna različica, skrita pred Googlom. **Za testno poddomeno obvezno vpišite 1.** Pri objavi na pravo domeno spremenljivko izbrišite. |
+| Ime | Vrednost za preizkus | Vrednost ob prehodu |
+|---|---|---|
+| `FTP_MAPA` | `nova/` | `./` |
+| `FTP_TESTNA` | `1` (testna različica, skrita pred Googlom) | spremenljivko **izbrišite** |
 
 Brez spremenljivke `FTP_MAPA` se na Neoserv ne naloži nič; to je varovalka.
 
-### C. Prvi zagon in preverjanje
-1. Repozitorij → zavihek **Actions** → **Zgradi in objavi** → **Run workflow** (ali shranite poljubno spremembo v Pages CMS).
-2. Počakajte nekaj minut. Zelena kljukica pomeni, da je stran naložena. Rdeč križec: kliknite na zagon in preberite napako (pogosto: napačno geslo ali mapa).
-3. Odprite testno poddomeno v brskalniku. Preverite še naslov `…/robots.txt`: pri testni različici piše `Disallow: /`.
-4. Če se datoteke pojavijo v napačni mapi, popravite spremenljivko `FTP_MAPA` in znova zaženite.
-5. Če javi napako o potrdilu (certificate), uporabite ime strežnika, ki ga cPanel pokaže pri **Configure FTP Client**.
+### D. Preizkus na strežniku (WordPress ostane, kot je)
+1. Nastavite `FTP_MAPA` = `nova/` in `FTP_TESTNA` = `1`.
+2. Repozitorij → zavihek **Actions** → **Zgradi in objavi** → **Run workflow**.
+3. Počakajte nekaj minut. Zelena kljukica pomeni, da je stran naložena. Rdeč križec: kliknite na zagon in preberite napako (pogosto: napačno geslo ali uporabniško ime).
+4. Odprite https://godba-vodice.si/nova/: tam je nova stran (testna, skrita pred Googlom). Na https://godba-vodice.si/ je še vedno WordPress.
+5. Če javi napako o potrdilu (certificate), preverite, ali je `FTP_STREZNIK` točno tisti, ki ga cPanel pokaže pri **Configure FTP Client**.
 
-### D. Prehod na pravo domeno (šele ko je vse pregledano)
-1. V cPanelu naredite **varnostno kopijo** WordPressa (Backup) in jo shranite.
-2. Dogovorite se, kdaj WordPress izklopite (stran se nalaga v isto mapo `public_html`, WordPressove datoteke je treba pred tem odstraniti ali premakniti).
-3. V GitHubu nastavite `FTP_MAPA` na mapo prave strani (običajno `/public_html/` ali `/`, odvisno od FTP računa) in **izbrišite** spremenljivko `FTP_TESTNA`.
-4. Zaženite **Run workflow**. Prava različica nima oznake »noindex«, ima `robots.txt` z `Allow` in `sitemap.xml`.
-5. Po objavi v Google Search Console oddajte `sitemap.xml`.
+### E. Prehod na novo stran
+1. Preverite, da varnostna kopija iz točke A obstaja.
+2. V GitHubu nastavite `FTP_MAPA` = `./` in **izbrišite** spremenljivko `FTP_TESTNA`.
+3. **Run workflow** in počakajte zeleno kljukico. Nova stran je zdaj v `public_html` poleg WordPressa.
+4. Odprite https://godba-vodice.si/ in osvežite s **Ctrl + F5**.
+   - Če že kaže novo stran, strežnik sam daje prednost `index.html`; prehod je narejen. Korak 5 vseeno naredite, da je pravilo zapisano.
+   - Če kaže WordPress, nadaljujte s korakom 5.
+5. cPanel → **File Manager** → mapa `public_html` → desno zgoraj **Settings** → kljukica **Show Hidden Files (dotfiles)** → Save. Desni klik na `.htaccess` → **Edit**. Celotno vsebino najprej skopirajte v beležko (rezervna kopija). Nato na **čisto prvo vrstico**, nad vse ostalo, dodajte:
+   ```
+   DirectoryIndex index.html index.php
+   ```
+   Kliknite **Save Changes**.
+6. Odprite https://godba-vodice.si/ (Ctrl + F5): prikaže se nova stran. Preverite še na telefonu ter naslova https://godba-vodice.si/robots.txt (vsebuje `Allow: /`) in https://godba-vodice.si/sitemap.xml.
+7. Izbrišite testno mapo: File Manager → `public_html` → `nova` → **Delete**.
 
-### E. Ročno nalaganje (če avtomatika ne gre)
+**Če gre kaj narobe:** v `.htaccess` izbrišite vrstico `DirectoryIndex index.html index.php` in shranite. Če je strežnik novo stran prikazal že sam (korak 4), v `public_html` preimenujte še `index.html` v `index-nova.html`. Na naslovu je spet WordPress.
+
+### F. Po prehodu
+- **Sitemap v Google Search Console:**
+  1. Odprite https://search.google.com/search-console in se prijavite z Googlovim računom godbe.
+  2. **Dodaj lastnost** → **Predpona URL-ja** → vpišite `https://godba-vodice.si/` → Nadaljuj.
+  3. Pri preverjanju izberite **Datoteka HTML**: prenesite datoteko `google….html`, jo prek File Managerja naložite v `public_html` in kliknite **Preveri**. Datoteke ne brišite; samodejno nalaganje je ne bo izbrisalo.
+  4. Levo **Zemljevidi spletnih mest** (Sitemaps) → vpišite `sitemap.xml` → **Pošlji**. Google stran nato v nekaj dneh ali tednih znova pregleda.
+- **WordPress** ostane v mapi `public_html`, a na naslovu godba-vodice.si ni več viden. Teče na zastareli različici PHP 7.4, zato ga je dobro po nekaj tednih, ko je jasno, da nova stran deluje, odstraniti (varnostna kopija iz točke A ostane).
+
+### G. Ročno nalaganje (če avtomatika ne gre)
 1. Na računalniku v mapi strani zaženite `npm run zgradi` (za testno različico prej v ukazni vrstici: `set TESTNA=1`).
 2. Vsebino mape `_site` (ne same mape) naložite v ciljno mapo prek cPanel **File Manager** → **Upload** (ali z odjemalcem FileZilla prek FTPS).
 
@@ -208,4 +238,4 @@ Brez spremenljivke `FTP_MAPA` se na Neoserv ne naloži nič; to je varovalka.
 - Objava: `.github/workflows/objavi.yml`. Ob vsaki spremembi na veji `main`: (1) zgradi stran, (2) objavi testno različico na GitHub Pages, (3) naloži na Neoserv prek FTP **samo če** je nastavljena spremenljivka `FTP_MAPA`. Spremenljivka `FTP_TESTNA=1` poskrbi, da je tudi naložena različica testna.
 - Povezavi do `stil.css` in `stran.js` nosita številko različice, zato brskalnik po objavi ne uporabi stare oblike iz predpomnilnika.
 - Slike, ki jih ni mogoče prebrati ali manjkajo, gradnje ne prekinejo; v dnevniku je opozorilo.
-- Pred prvim nalaganjem v `/public_html/` naredite varnostno kopijo WordPressa in se dogovorite, kdaj ga odstranite.
+- Prehod: nova stran se naloži v `public_html` poleg WordPressa (imena datotek se ne prekrivajo). Preklop naredi vrstica `DirectoryIndex index.html index.php` na vrhu `.htaccess`. FTP-Deploy-Action briše samo datoteke iz svojega `.ftp-deploy-sync-state.json`, zato WordPressa ne zbriše.
