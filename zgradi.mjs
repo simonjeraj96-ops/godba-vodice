@@ -176,7 +176,7 @@ async function zgradi() {
     const vrstice = [['Kdaj', aktualno.kdaj], ['Kje', aktualno.kje], ['Vstopnice', aktualno.vstopnice]]
       .filter(([, v]) => v).map(([k, v]) => `<div><dt>${k}</dt><dd>${e(v)}</dd></div>`).join('');
     htmlAktualno = `
-<section id="aktualno" class="razdelek %%B%%">
+<section id="aktualno" class="razdelek razdelek-rumen">
   <div class="container">
     ${h2('Aktualno')}
     <div class="aktualno">
