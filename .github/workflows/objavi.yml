@@ -1,9 +1,8 @@
-# Ob vsaki spremembi na veji main:
-#   1. zgradi stran,
-#   2. jo objavi na GitHub Pages (testni ogled),
-#   3. jo naloži na Neoserv prek FTP – samo če je nastavljena spremenljivka FTP_MAPA
-#      (Settings → Secrets and variables → Actions). Brez nje se na Neoserv ne naloži nič.
-#      Spremenljivka FTP_TESTNA=1 naloži testno različico (noindex, skrita pred Googlom); za pravo stran jo izbrišite.
+# Ob vsaki spremembi na veji main zgradi stran in jo naloži na Neoserv prek FTP.
+# Nalaganje se zgodi samo, če je nastavljena spremenljivka FTP_MAPA
+# (Settings → Secrets and variables → Actions → Variables). Brez nje se ne naloži nič.
+#   FTP_MAPA   = ./   (prava stran v public_html) ali nova/ (preizkus)
+#   FTP_TESTNA = 1    testna različica (noindex, skrita pred Googlom); za pravo stran jo izbrišite.
 name: Zgradi in objavi
 
 on:
@@ -13,42 +12,13 @@ on:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
   group: objava
   cancel-in-progress: true
 
 jobs:
-  zgradi:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: npm
-      - run: npm ci
-      - run: node zgradi.mjs
-        env:
-          TESTNA: '1'   # testna stran na GitHub Pages – skrita pred Googlom
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: _site
-
-  github-pages:
-    needs: zgradi
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.objava.outputs.page_url }}
-    steps:
-      - id: objava
-        uses: actions/deploy-pages@v4
-
   neoserv:
-    needs: zgradi
     if: ${{ vars.FTP_MAPA != '' }}
     runs-on: ubuntu-latest
     steps:

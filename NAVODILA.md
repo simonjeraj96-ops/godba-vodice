@@ -2,7 +2,7 @@
 
 Stran je preprosta: besedila so v mapi `vsebina/`, fotografije v mapi `slike/`. Kode ni treba spreminjati.
 Vse urejate v brskalniku prek **Pages CMS**: https://app.pagescms.org (prijava z GitHub računom, izberete repozitorij strani).
-Ko shranite spremembo, se testna stran v 1 do 2 minutah sama posodobi: https://simonjeraj96-ops.github.io/godba-vodice/ (skrita pred Googlom).
+Ko shranite spremembo, se stran v 1 do 2 minutah sama posodobi na https://godba-vodice.si/ (po osvežitvi s Ctrl + F5).
 
 **Kazalo**
 
@@ -148,7 +148,7 @@ Pages CMS → **Aktualno (koncert)**: popravite naslov, kdaj, kje, vstopnice in 
 
 ## 8. Kako stran pride na strežnik (Neoserv)
 
-Stran se na strežnik nalaga **samodejno iz GitHuba**: vsakič, ko shranite spremembo v Pages CMS, jo GitHub zgradi, objavi na testno stran in (če ste to nastavili) naloži na Neoserv prek FTP. Nastavitev naredite enkrat.
+Stran se na strežnik nalaga **samodejno iz GitHuba**: vsakič, ko shranite spremembo v Pages CMS, jo GitHub zgradi in naloži na Neoserv prek FTP. Nastavitev naredite enkrat.
 
 **Kako poteka prehod brez izpada**
 Nova stran se naloži v isto mapo kot WordPress (`public_html`). Nobena njena datoteka nima enakega imena kot WordPressove, zato WordPress ostane nedotaknjen in deluje naprej. Za preklop zadostuje ena vrstica v datoteki `.htaccess`: strežniku pove, naj na naslovu godba-vodice.si prikaže `index.html` (novo stran) namesto `index.php` (WordPress). Če gre kaj narobe, vrstico izbrišete in čez nekaj sekund je spet viden WordPress.
@@ -235,7 +235,7 @@ Brez spremenljivke `FTP_MAPA` se na Neoserv ne naloži nič; to je varovalka.
 
 - Gradnja: `npm install`, nato `npm run zgradi` (rezultat v `_site/`). Predogled: dvoklik na `predogled.bat` ali `npm run predogled` → http://localhost:8080. `TESTNA=1` doda `noindex` in prepove iskalnike.
 - Barve in pisave so v `oblika/tokens.css`, izgled v `oblika/stil.css`, skripta v `oblika/stran.js`.
-- Objava: `.github/workflows/objavi.yml`. Ob vsaki spremembi na veji `main`: (1) zgradi stran, (2) objavi testno različico na GitHub Pages, (3) naloži na Neoserv prek FTP **samo če** je nastavljena spremenljivka `FTP_MAPA`. Spremenljivka `FTP_TESTNA=1` poskrbi, da je tudi naložena različica testna.
+- Objava: `.github/workflows/objavi.yml`. Ob vsaki spremembi na veji `main`: (1) zgradi stran, (2) naloži na Neoserv prek FTP **samo če** je nastavljena spremenljivka `FTP_MAPA`. Spremenljivka `FTP_TESTNA=1` poskrbi, da je tudi naložena različica testna.
 - Povezavi do `stil.css` in `stran.js` nosita številko različice, zato brskalnik po objavi ne uporabi stare oblike iz predpomnilnika.
 - Slike, ki jih ni mogoče prebrati ali manjkajo, gradnje ne prekinejo; v dnevniku je opozorilo.
 - Prehod: nova stran se naloži v `public_html` poleg WordPressa (imena datotek se ne prekrivajo). Preklop naredi vrstica `DirectoryIndex index.html index.php` na vrhu `.htaccess`. FTP-Deploy-Action briše samo datoteke iz svojega `.ftp-deploy-sync-state.json`, zato WordPressa ne zbriše.
