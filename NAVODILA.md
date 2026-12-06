@@ -124,7 +124,7 @@ Razdelek se pokaže samo, če je stikalo vklopljeno **in** je v seznamu vsaj en 
 
 ## 6. Aktualno (koncert)
 
-Pages CMS → **Aktualno (koncert)**: popravite naslov, kdaj, kje, vstopnice in opis, pri **Plakat** naložite nov plakat, neobvezno še **Sedežni red** (slika) in dodaten gumb. Vklopite **Prikaži razdelek**. Po koncertu ga izklopite. Ko je razdelek vklopljen, se v vrstici pojavi **Aktualno** in na začetku strani gumb **Naslednji koncert**.
+Pages CMS → **Aktualno (koncert)**: popravite naslov, kdaj, kje, vstopnice in opis, pri **Plakat** naložite nov plakat, neobvezno še **Sedežni red** (slika) in dodaten gumb. Vklopite **Prikaži razdelek**. Po koncertu ga izklopite. Ko je razdelek vklopljen, se v vrstici pojavi povezava **Aktualno**.
 
 ---
 

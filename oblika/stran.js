@@ -29,6 +29,17 @@
   okno.querySelector('.povecava-nazaj').addEventListener('click', function () { pokazi(indeks - 1); });
   okno.querySelector('.povecava-naprej').addEventListener('click', function () { pokazi(indeks + 1); });
   okno.addEventListener('click', function (d) { if (d.target === okno) okno.close(); });
+  // listanje s potegom prsta levo/desno
+  var dotik = null;
+  okno.addEventListener('touchstart', function (d) {
+    dotik = d.touches.length === 1 ? { x: d.touches[0].clientX, y: d.touches[0].clientY } : null;
+  }, { passive: true });
+  okno.addEventListener('touchend', function (d) {
+    if (!dotik || skupina.length < 2) return;
+    var dx = d.changedTouches[0].clientX - dotik.x, dy = d.changedTouches[0].clientY - dotik.y;
+    dotik = null;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) pokazi(indeks + (dx < 0 ? 1 : -1));
+  }, { passive: true });
   okno.addEventListener('keydown', function (d) {
     if (d.key === 'ArrowLeft') pokazi(indeks - 1);
     if (d.key === 'ArrowRight') pokazi(indeks + 1);

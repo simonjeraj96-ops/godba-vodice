@@ -361,7 +361,6 @@ ${TESTNA ? '' : `<link rel="canonical" href="${e(osnova)}">
       <h1>Godba<br>Vodice</h1>
       <div class="gumbi">
         <a class="gumb gumb-velik" href="#kontakt">Kontakt</a>
-        ${pokaziAktualno ? '<a class="gumb gumb-obroba" href="#aktualno">Naslednji koncert</a>' : ''}
       </div>
     </div>
   </div>
