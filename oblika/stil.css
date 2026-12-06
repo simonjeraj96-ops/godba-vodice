@@ -234,10 +234,10 @@ ul { margin: 0; padding: 0; list-style: none; }
 /* telefon v ležečem načinu: nizka lepljiva vrstica, da ostane več prostora za vsebino */
 @media (orientation: landscape) and (max-height: 30rem) and (min-width: 40.0625rem) {
   .glava-notranjost { min-height: 0; }
-  .glava-logo { padding: 4px 0; }
-  .glava-logo img { height: 28px; }
-  .glava nav a { padding: 6px 0; font-size: var(--text-md); }
-  .glava-ikone a { width: 36px; height: 36px; }
+  .glava-logo { padding: 6px 0; }
+  .glava-logo img { height: 34px; }
+  .glava nav a { padding: 9px 0; font-size: var(--text-md); }
+  .glava-ikone a { width: 40px; height: 40px; }
 }
 @media (max-width: 40rem) {
   .glava { top: calc(var(--glava-vrh, 4.25rem) * -1); }
